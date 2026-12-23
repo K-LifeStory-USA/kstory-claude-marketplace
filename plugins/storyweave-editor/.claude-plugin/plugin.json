@@ -1,6 +1,6 @@
 {
   "name": "storyweave-editor",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "한국어 원고 편집 파이프라인과 저자 검토 회차: 구조·위생, 리니지·팩트체크, 구조 진단, 학파 기반 문장 편집, Humanizer, 도해, 저자 검토 포털 게시·회수, 회차 편집, 인쇄용 검토본",
   "author": {
     "name": "StoryWeave (Kstory)"

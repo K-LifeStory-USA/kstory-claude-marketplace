@@ -25,7 +25,7 @@ description: StoryWeave 원고 편집의 안내자. 원고 폴더의 회차 상�
 | 저자가 보냈거나 함께 검토 끝 | sw-portal-pull |
 | author-reply 있음, 다음 회차 편집 전 | sw-round-edit |
 | 회차 편집 커밋 있음, 게시 전 | sw-portal-publish (같은 링크) → sw-print |
-| 모든 단계 done | sw-format(마지막 형식 점검), 표시 주석 정리(`blocks.py strip`), sw-report, sw-learn, 최종 PDF·Word |
+| 모든 단계 done | sw-final-check(새로 쓴 글 마지막 점검, sw-format 포함), 표시 주석 정리(`blocks.py strip`), sw-report, sw-learn, 최종 PDF·Word |
 
 사용자에게는 한두 문장으로: 지금 몇 차, 저자 차례인지 편집자 차례인지, 남은 저자 확인 항목, 다음 할 일. 그리고 이어서 진행할지 묻지 않고, 사용자가 "해 줘"라고 했으면 바로 다음 스킬을 따른다.
 

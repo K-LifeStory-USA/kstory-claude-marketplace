@@ -27,6 +27,7 @@ sw-intake → sw-hygiene → sw-lineage → sw-factcheck → sw-structure → sw
 | sw-intake | 원고 등록, 장르·독자·목표, 용어집, 목소리 기준선 |
 | sw-hygiene | 목차·헤딩·각주·표·마크업·번호 순서 점검과 자동 수정 |
 | **sw-format** | 편집 중 형식 점검·수정: 굵게·기울임 짝, 그림 경로, 표 모양, 편집 표시, 남은 태그 |
+| **sw-final-check** | 마무리 직전 점검: 새로 쓴 글·옮긴 자리·저자가 고친 곳만 다시 보고, 분명한 것만 기록과 함께 바로잡음 |
 | sw-lineage | 수치·주장 그래프, 원고 안의 불일치 |
 | sw-factcheck | 외부 자료와 대조 |
 | sw-structure | 장 단위 구조 진단, 재구성 제안, 성적표 |
