@@ -215,6 +215,7 @@ EDITS = []
 for ep in RND.get("edits", []):
     EDITS += jload(P(ep), [])
 def edit_stage(src):
+    if src.startswith("fmt"): return "lin"          # 형식 수정은 일관성 확인 탭의 "고친 곳"으로
     if src.startswith("f"): return "fact"
     if src.startswith("l") or src in ("q4", "hyg"): return "lin"
     return "struct"

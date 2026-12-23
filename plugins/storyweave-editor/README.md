@@ -2,7 +2,7 @@
 
 한국어 원고 편집 파이프라인과 저자 검토 회차를 묶은 플러그인. 편집자(James)와 Claude가 원고를 편집하고, 저자는 링크 하나(포털)나 인쇄본으로 검토하고, 그 결정을 다시 편집에 반영하는 흐름을 스킬로 만들었다.
 
-> v0.2.0 (2026-12). 편집 스킬 11개 + 검토 회차 스킬 5개. 샘플 원고 `manuscripts/kyb-economic-route`로 1차 검토(결정 62건)와 2차 편집본·인쇄본까지 진행.
+> v0.3.0 (2026-12). 편집 스킬 12개 + 검토 회차 스킬 5개. 샘플 원고 `manuscripts/kyb-economic-route`로 1차 검토(결정 62건)와 2차 편집본·인쇄본까지 진행.
 
 ## 한 바퀴
 
@@ -26,6 +26,7 @@ sw-intake → sw-hygiene → sw-lineage → sw-factcheck → sw-structure → sw
 | sw-edit | 진행 상황 파악, 다음 할 일 안내·이어 하기 |
 | sw-intake | 원고 등록, 장르·독자·목표, 용어집, 목소리 기준선 |
 | sw-hygiene | 목차·헤딩·각주·표·마크업·번호 순서 점검과 자동 수정 |
+| **sw-format** | 편집 중 형식 점검·수정: 굵게·기울임 짝, 그림 경로, 표 모양, 편집 표시, 남은 태그 |
 | sw-lineage | 수치·주장 그래프, 원고 안의 불일치 |
 | sw-factcheck | 외부 자료와 대조 |
 | sw-structure | 장 단위 구조 진단, 재구성 제안, 성적표 |
@@ -45,7 +46,7 @@ sw-intake → sw-hygiene → sw-lineage → sw-factcheck → sw-structure → sw
 ```
 storyweave-editor/
 ├─ .claude-plugin/plugin.json
-├─ skills/            스킬 16개 (SKILL.md)
+├─ skills/            스킬 17개 (SKILL.md)
 ├─ scripts/           파이프라인 스크립트
 │  ├─ round/          회차 편집: edits.py, blocks.py, footnotes.py
 │  ├─ print/          인쇄본: build_print.py, print.css, render.js, pages.py

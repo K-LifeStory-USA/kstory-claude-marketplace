@@ -82,10 +82,10 @@ os.makedirs(P("report"), exist_ok=True)
 lp = P("report", f"{rid}-edits.json")
 old = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else []
 json.dump(old + log, open(lp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-LAB = {"f": "사실 확인", "l": "일관성", "q": "저자 답변", "s": "구조", "h": "형식"}
+LAB = {"fmt": "형식", "f": "사실 확인", "l": "일관성", "q": "저자 답변", "s": "구조", "h": "형식"}
 md = [f"# {rid} 편집 ① — 저자 결정에 따른 직접 수정", "", "포털 다음 회차에서 \"1차 답변대로 고친 곳\"으로 보여 드립니다.", ""]
 for x in old + log:
-    md.append(f"- [{LAB.get(x['src'][:1], '편집')}] L{x['line']} {x['why']}" + (" ✋" if x.get("confirm") else ""))
+    md.append(f"- [{LAB.get('fmt' if x['src'].startswith('fmt') else x['src'][:1], '편집')}] L{x['line']} {x['why']}" + (" ✋" if x.get("confirm") else ""))
     if x["before"]: md.append(f"  - 전: {x['before'][:200]}")
     if x["after"]: md.append(f"  - 후: {x['after'][:200]}")
 open(P("report", f"{rid}-edits.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")

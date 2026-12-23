@@ -4,7 +4,7 @@ KStory 내부용 Claude 플러그인 마켓플레이스.
 
 | 플러그인 | 버전 | 내용 |
 |---|---|---|
-| [storyweave-editor](plugins/storyweave-editor) | 0.2.0 | 한국어 원고 편집 파이프라인과 저자 검토 회차 |
+| [storyweave-editor](plugins/storyweave-editor) | 0.3.0 | 한국어 원고 편집 파이프라인과 저자 검토 회차 |
 
 ## 쓰는 법
 

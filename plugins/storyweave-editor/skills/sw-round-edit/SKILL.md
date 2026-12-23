@@ -49,7 +49,7 @@ description: 저자가 포털에서 고른 결정(회신 리포트)대로 다음
    - 문체는 저자 원고에 맞춘다(지배 은유 `voice.json`, "필자" 1인칭, 장 사이 연결 문장).
    - 초안 텍스트를 `drafts/<제안 id>.md`로 쓰고 `blocks.py`의 `draft` op로 넣는다. 본문에서 쓰이지 않던 관련 각주(고아 각주)가 있으면 초안에서 연결한다.
    - 커밋: `sw-edit(<회차>): 편집 초안 N건 (<제안 id>)`
-5. **정리와 검사**
+5. **정리와 검사** — 먼저 `sw-format` 스킬로 형식을 점검하고 고친다(기호가 그대로 보이는 곳, 표, 그림 경로). 고친 곳은 편집 기록에 `src: "fmt"`로 남는다.
    ```
    python3 $SW/round/footnotes.py manuscripts/<id>/manuscript.md renumber
    python3 $SW/numbering.py manuscripts/<id>

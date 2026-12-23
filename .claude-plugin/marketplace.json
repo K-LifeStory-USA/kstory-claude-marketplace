@@ -1,13 +1,18 @@
 {
   "name": "kstory",
-  "owner": { "name": "KStory", "email": "james@kstory.org" },
-  "metadata": { "description": "KStory 내부용 Claude 플러그인 모음" },
+  "owner": {
+    "name": "KStory",
+    "email": "james@kstory.org"
+  },
+  "metadata": {
+    "description": "KStory 내부용 Claude 플러그인 모음"
+  },
   "plugins": [
     {
       "name": "storyweave-editor",
       "source": "./plugins/storyweave-editor",
-      "description": "한국어 원고 편집 파이프라인과 저자 검토 회차 (스킬 16개)",
-      "version": "0.2.0",
+      "description": "한국어 원고 편집 파이프라인과 저자 검토 회차 (스킬 17개)",
+      "version": "0.3.0",
       "category": "editing"
     }
   ]
