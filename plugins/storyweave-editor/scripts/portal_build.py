@@ -356,8 +356,16 @@ if R2:
     pc = Counter((d["kind"], d.get("choice")) for d in PREV.values())
     past = {"label": next((r.get("label") for r in state.get("past_rounds", []) if r.get("id") == RND.get("prev")), ""), "decisions": len(PREV),
             "acc": pc[("change", "acc")], "rej": pc[("change", "rej")], "edit": pc[("change", "edit")], "notes": pc[("note", "ok")] + pc[("note", "fix")]}
+def base_blob():
+    """항목의 줄 번호가 가리키는 원고(기준본)의 Git blob. 앱이 이것과 지금 원고의 차이로 항목 자리를 옮긴다."""
+    import subprocess
+    try:
+        r = subprocess.run(["git", "-C", mdir, "hash-object", "-w", "manuscript.md"], capture_output=True, text=True)
+        return {"blob": r.stdout.strip()} if r.returncode == 0 and r.stdout.strip() else {}
+    except Exception:
+        return {}
 data = {
-    "meta": {"id": manifest.get("id"), "title": manifest.get("title", ""), "author": manifest.get("author", ""), "round": state.get("round", {}),
+    "meta": {"base": base_blob(), "id": manifest.get("id"), "title": manifest.get("title", ""), "author": manifest.get("author", ""), "round": state.get("round", {}),
              "generated": datetime.datetime.now().isoformat(timespec="minutes"), "past_rounds": state.get("past_rounds", [])},
     "stages": state.get("stages", []),
     "intake": intake,
