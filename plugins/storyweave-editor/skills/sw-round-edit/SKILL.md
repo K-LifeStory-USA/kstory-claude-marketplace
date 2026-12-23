@@ -13,6 +13,7 @@ description: 저자가 포털에서 고른 결정(회신 리포트)대로 다음
 - `report/author-reply-<이전 회차>.md` — 사람이 읽는 회신
 - `portal/rounds/<이전 회차>/decisions.json` — 원본 결정
 - `portal/overrides.json`(제안 원문), `report/structure.md`, `report/factcheck.md`, `report/lineage.md`
+- `report/editor-notes.md`(있으면) — 편집자가 회차 사이에 적어 둔 확인 결과와 메모. `## 열림` 아래 항목을 이번 회차의 새 질문이나 "고친 곳" 후보로 삼고, 처리한 항목은 `## 처리함`으로 옮기며 어떻게 처리했는지 한 줄 적는다. 저자가 정해야 하는 것은 고치지 말고 질문 카드로 묻는다.
 
 ## 절차
 
