@@ -1,0 +1,12 @@
+{
+  "code": "STR",
+  "name": "구조파",
+  "references": [
+    "Minto, The Pyramid Principle"
+  ],
+  "principles": [
+    "결론을 먼저 말한다",
+    "항목은 중복 없이 빠짐없이 나눈다(MECE)",
+    "도입은 상황→문제→질문(SCQ)"
+  ]
+}

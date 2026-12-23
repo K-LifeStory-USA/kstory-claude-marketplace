@@ -1,0 +1,15 @@
+{
+  "code": "CLR",
+  "name": "간결파",
+  "references": [
+    "Zinsser, On Writing Well",
+    "Strunk & White",
+    "Orwell, Politics and the English Language"
+  ],
+  "principles": [
+    "군더더기를 덜어 낸다",
+    "짧고 구체적인 말을 쓴다",
+    "능동태를 기본으로 한다",
+    "진부한 비유를 쓰지 않는다"
+  ]
+}

@@ -1,0 +1,811 @@
+<title>StoryWeave 저자 검토</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<style>
+/* 편집실 작업대: 위에 단계 표시줄, 아래 왼쪽 리포트 · 오른쪽 원고 두 판 */
+:root{
+  --bg:#EEEBE5; --panel:#FFFFFF; --side:#F6F4F0; --soft:#F3F0EA; --line:#DDD7CC; --line2:#E8E3DA;
+  --ink:#1E1F24; --ink2:#3D3F47; --sub:#5F616A; --mute:#8A8C94;
+  --acc:#0E5A61; --accbg:#E2EEF0; --acc-ink:#0A474D;
+  --ok:#1B6B3A; --okbg:#E1F2E6; --no:#9A3412; --nobg:#FBEAE4; --ed:#4338CA; --edbg:#E9E8FC; --ed-ink:#312E81;
+  --warn:#C2410C; --warnbg:#FCEBD7; --warn-ink:#7C3A0C; --work:#2F6DB5; --workbg:#E4ECF7;
+  --hl:#FFE9A8; --hlrow:#FFF6D6; --figbg:#FFFFFF;
+  --f-ui:'IBM Plex Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --f-text:'Noto Serif KR','Nanum Myeongjo','AppleMyungjo',serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17181B; --panel:#1F2024; --side:#1B1C20; --soft:#26272C; --line:#34353B; --line2:#2C2D33;
+  --ink:#ECEAE5; --ink2:#D2D0CA; --sub:#A9A7A1; --mute:#85837E;
+  --acc:#5FB5BD; --accbg:#1D3437; --acc-ink:#9BD6DB;
+  --ok:#6CC08A; --okbg:#1C3324; --no:#E8916B; --nobg:#3A2219; --ed:#A5A1F0; --edbg:#2A2850; --ed-ink:#C9C6FA;
+  --warn:#E8834B; --warnbg:#3A2716; --warn-ink:#F2B48A; --work:#7FA9E0; --workbg:#1E2A3B;
+  --hl:#6B5A1C; --hlrow:#352F1A; --figbg:#F7F5F0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17181B; --panel:#1F2024; --side:#1B1C20; --soft:#26272C; --line:#34353B; --line2:#2C2D33;
+  --ink:#ECEAE5; --ink2:#D2D0CA; --sub:#A9A7A1; --mute:#85837E;
+  --acc:#5FB5BD; --accbg:#1D3437; --acc-ink:#9BD6DB;
+  --ok:#6CC08A; --okbg:#1C3324; --no:#E8916B; --nobg:#3A2219; --ed:#A5A1F0; --edbg:#2A2850; --ed-ink:#C9C6FA;
+  --warn:#E8834B; --warnbg:#3A2716; --warn-ink:#F2B48A; --work:#7FA9E0; --workbg:#1E2A3B;
+  --hl:#6B5A1C; --hlrow:#352F1A; --figbg:#F7F5F0; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:14px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--panel)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#app{min-height:100%;display:flex;flex-direction:column}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:var(--panel);border-bottom:1px solid var(--line);padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand small{display:block;font-size:11px;letter-spacing:.06em;color:var(--sub);font-weight:600}
+.brand b{font-size:16px}
+.prog{display:flex;align-items:center;gap:10px;flex:1 1 240px;min-width:0;font-size:13px;color:var(--sub)}
+.bar{height:8px;border-radius:4px;background:var(--line2);overflow:hidden;flex:1 1 auto;max-width:300px}
+.bar>i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.btn{min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:14px;font-weight:500}
+.btn:hover{background:var(--soft)}
+.btn.sm{min-height:30px;padding:0 10px;font-size:13px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--panel)}
+.btn.ok{border-color:var(--ok);color:var(--ok)}.btn.ok.on{background:var(--ok);color:var(--panel)}
+.btn.no{border-color:var(--no);color:var(--no)}.btn.no.on{background:var(--no);color:var(--panel)}
+.btn.ed{border-color:var(--ed);color:var(--ed)}.btn.ed.on{background:var(--ed);color:var(--panel)}
+.btn.hold.on{background:var(--sub);border-color:var(--sub);color:var(--panel)}
+.btn:disabled{opacity:.5;cursor:default}
+.stages{position:relative;background:var(--side);border-bottom:1px solid var(--line);padding-block:8px}
+.srow{display:flex;align-items:center;gap:10px}
+.slist{display:flex;align-items:center;overflow-x:auto;flex:1 1 auto;min-width:0;padding:2px 0;margin:0;list-style:none}
+.slist li{display:flex;align-items:center;flex:0 0 auto}
+.grp{display:flex;align-items:center}
+.grp.par{gap:2px;background:var(--line2);border-radius:999px;padding:2px}
+.sg{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px 0 6px;border:0;border-radius:999px;background:transparent;font-size:13px;font-weight:500;white-space:nowrap}
+.sg:hover{background:var(--soft)}
+.sg.wait{color:var(--mute)}
+.sg.on{background:var(--accbg);color:var(--acc-ink);font-weight:700}
+.dt{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:800;flex:0 0 auto;box-sizing:border-box}
+.dt.done{background:var(--ok);color:var(--panel)}
+.dt.review{background:var(--warn);color:var(--panel)}
+.dt.work{border:2px solid var(--work)}
+.dt.work::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--work)}
+.dt.wait{border:1.5px solid var(--line)}
+.cnt{font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--warnbg);color:var(--warn-ink);font-variant-numeric:tabular-nums}
+.ln{display:inline-block;width:16px;height:2px;border-radius:1px;background:var(--line);margin:0 4px}
+.ln.done{background:var(--ok)}
+.qbtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:13px;font-weight:600;white-space:nowrap;flex:0 0 auto}
+.ovl{position:absolute;top:calc(100% - 2px);right:max(16px,env(safe-area-inset-right,0px));width:min(720px,calc(100% - 32px));box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.18);padding:14px 16px;z-index:30;display:flex;flex-direction:column;gap:10px}
+.bdg{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.bdg.done{background:var(--okbg);color:var(--ok)}.bdg.review{background:var(--warn);color:var(--panel)}.bdg.work{background:var(--workbg);color:var(--work)}.bdg.wait{background:var(--soft);color:var(--sub)}
+.rr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px;border:1px solid var(--line2);border-radius:10px;font-size:13px}
+.banner{padding-block:9px;font-size:14px;border-bottom:1px solid var(--line)}
+.banner.ok{background:var(--okbg);color:var(--ok)}
+.banner.warn{background:var(--warnbg);color:var(--warn-ink)}
+.main{display:flex;flex-wrap:wrap;flex:1 1 auto;width:100%;max-width:1680px;margin:0 auto;min-height:0}
+.left{flex:1 1 360px;max-width:560px;min-width:0;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column}
+.right{position:relative;flex:999 1 560px;min-width:0;background:var(--panel);display:flex;flex-direction:column;overflow:hidden}
+.lhead{padding:14px 16px 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.lhead h2{margin:0;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lhead p{margin:0;font-size:13px;color:var(--sub)}
+.scroll{overflow-y:auto;height:calc(100vh - 210px);min-height:420px;box-sizing:border-box}
+.lbody{padding:14px 16px 40px;display:flex;flex-direction:column;gap:12px}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 20px;border-bottom:1px solid var(--line2);min-height:36px}
+.rhead h3{margin:0;font-size:15px}
+.rhead h3 span{font-weight:500;font-size:13px;color:var(--sub)}
+.segs{display:flex;gap:4px;background:var(--soft);padding:3px;border-radius:8px;flex-wrap:wrap}
+.seg{min-height:32px;padding:0 11px;border:0;background:transparent;font-size:13px;font-weight:500;border-radius:6px;color:var(--sub)}
+.seg.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:9px}
+.card.click{cursor:pointer}
+.card.sel{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 25%,transparent)}
+.card.done{background:color-mix(in srgb,var(--panel) 60%,var(--side))}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.grow{flex:1 1 auto}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--soft);color:var(--sub);white-space:nowrap}
+.chip.k{background:var(--accbg);color:var(--acc-ink)}.chip.h{background:var(--warnbg);color:var(--warn-ink)}
+.pb{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:5px;font-size:11px;font-weight:700;background:var(--edbg);color:var(--ed-ink)}
+.st{font-size:12px;font-weight:600;white-space:nowrap}
+.st.todo{color:var(--mute)}.st.acc{color:var(--ok)}.st.rej{color:var(--no)}.st.edit{color:var(--ed)}.st.work{color:var(--work)}
+.why{font-size:13px;color:var(--sub)}
+.ba{font-family:var(--f-text);font-size:15px;line-height:1.7;display:flex;flex-direction:column;gap:2px}
+.bf{color:var(--no);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--no) 55%,transparent)}
+.af{color:var(--ok)}
+.mine{font-family:var(--f-text);font-size:15px;line-height:1.7;color:var(--ed-ink);background:var(--edbg);border-radius:8px;padding:8px 10px}
+textarea,.inp{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--panel);font-size:15px;line-height:1.6}
+textarea{resize:vertical}
+.lbl{font-size:13px;font-weight:600;color:var(--ink2)}
+.note{font-size:12px;color:var(--mute)}
+.sec-sel{display:flex;gap:8px;align-items:center}
+.sec-sel select{flex:1 1 auto;min-width:0}
+.ms{max-width:740px;margin:0 auto;padding:28px 24px 120px}
+.ms .kick{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--acc)}
+.ms h1{font-family:var(--f-text);font-size:26px;line-height:1.4;margin:6px 0 22px;text-wrap:balance}
+.ms h2,.ms h3,.ms h4{font-family:var(--f-text);text-wrap:balance;margin:26px 0 12px;line-height:1.45}
+.ms h2{font-size:21px}.ms h3{font-size:18px}.ms h4{font-size:16px;color:var(--ink2)}
+.mp{font-family:var(--f-text);font-size:17px;line-height:1.95;margin:0 0 18px}
+.chg{cursor:pointer;border-radius:3px}
+.edp{cursor:text;border-radius:6px;padding:2px 6px;margin-left:-6px;margin-right:-6px}
+.edp:hover{background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.edp.usrp{background:var(--edbg);color:var(--ed-ink)}
+.rng{background:color-mix(in srgb,var(--ed) 10%,transparent);box-shadow:-6px 0 0 var(--ed);border-radius:4px}
+.edbox{display:flex;flex-direction:column;gap:6px;margin:0 0 18px}
+.edta{font-family:var(--f-text);font-size:17px;line-height:1.95;border:2px solid var(--ed);border-radius:8px;padding:4px 8px;min-height:120px;resize:none;overflow:hidden}
+.pctx{display:flex;flex-direction:column;gap:8px;background:var(--side);border-radius:10px;padding:10px 12px}
+.psel{background:color-mix(in srgb,var(--warn) 9%,transparent);box-shadow:-10px 0 0 color-mix(in srgb,var(--warn) 9%,transparent),10px 0 0 color-mix(in srgb,var(--warn) 9%,transparent);border-radius:4px}
+.nmark{display:inline-flex;align-items:center;height:20px;padding:0 7px;margin-right:6px;border-radius:5px;border:1px solid var(--warn);background:var(--warnbg);color:var(--warn-ink);font-family:var(--f-ui);font-size:11px;font-weight:700;vertical-align:2px}
+.nmark.on{background:var(--warn);color:var(--panel)}
+.chg:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.chg.sel{background:color-mix(in srgb,var(--acc) 16%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 40%,transparent)}
+.del{color:var(--no);background:var(--nobg);text-decoration:line-through}
+.ins{color:var(--ok);background:var(--okbg)}
+.accd{border-bottom:2px solid var(--ok)}
+.rejd{border-bottom:2px dashed var(--no)}
+.usr{color:var(--ed-ink);background:var(--edbg)}
+.hl{background:var(--hl);border-radius:3px;padding:0 2px;font-weight:600}
+.lg{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px}
+.tw{overflow-x:auto;border:1px solid var(--line2);border-radius:10px;margin:4px 0 20px}
+.tbl{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+.tbl td{border-bottom:1px solid var(--line2);padding:8px 10px;vertical-align:top;min-width:64px}
+.tbl tr:first-child td{font-weight:700;background:var(--soft)}
+.tbl tr.hitrow td{background:var(--hlrow)}
+.tbl td.hl{background:var(--hl)}
+.fig{margin:6px 0 24px}
+.fig .box{background:var(--figbg);border:1px solid var(--line2);border-radius:12px;padding:12px}
+.fig.on .box{border:2px solid var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 16%,transparent)}
+.fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+.fig figcaption{font-size:13px;color:var(--sub);text-align:center;margin-top:8px}
+.slide{position:absolute;top:0;right:0;bottom:0;width:min(680px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-18px 0 40px rgba(0,0,0,.16);z-index:12;display:flex;flex-direction:column;animation:slin .2s ease-out}
+@keyframes slin{from{transform:translateX(36px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+.shead{padding:14px 18px;border-bottom:1px solid var(--line2);display:flex;flex-direction:column;gap:10px}
+.sbody{flex:1 1 auto;overflow-y:auto;padding:18px 20px 40px}
+.sfoot{padding:12px 18px;border-top:1px solid var(--line2);background:var(--side);display:flex;flex-direction:column;gap:8px}
+.loc{border:1px solid var(--line2);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.loc:hover{border-color:var(--acc)}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);text-align:left;box-sizing:border-box}
+.mrow:hover{border-color:var(--mute)}
+.mrow.pe{background:var(--side)}
+.mrow.ghost{border-style:dashed;color:var(--warn-ink);background:var(--side);cursor:default}
+.mrow.sel{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 25%,transparent)}
+.mrow.hit{border-color:var(--ed);box-shadow:0 0 0 2px color-mix(in srgb,var(--ed) 22%,transparent)}
+.mrow.dim{opacity:.45}
+.mname{flex:1 1 220px;min-width:0;font-family:var(--f-text);font-size:15px;font-weight:600}
+.lenbar{position:relative;flex:1 1 auto;height:8px;border-radius:4px;background:var(--line2)}
+.lenbar>i{position:absolute;left:0;top:0;height:8px;border-radius:4px;background:var(--acc)}
+.lenbar>b{position:absolute;left:55.5%;top:-4px;width:2px;height:16px;background:var(--ink);opacity:.4}
+.sc{display:inline-flex;align-items:center;justify-content:center;height:24px;min-width:34px;padding:0 6px;border-radius:6px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.sc.hi{background:var(--accbg);color:var(--acc-ink)}.sc.lo{background:var(--warnbg);color:var(--warn-ink)}
+.part{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--acc);padding:14px 4px 6px}
+.tr{display:flex;align-items:flex-start;gap:10px;padding:2px 0 2px 22px;min-height:26px;font-size:12px;line-height:1.5}
+.tr i{display:inline-block;width:2px;min-height:24px;align-self:stretch;background:var(--ok)}
+.tr.mid i{background:var(--mute)}
+.tr.weak i{background:repeating-linear-gradient(var(--warn) 0 4px,transparent 4px 7px)}
+.tr b{font-weight:700}.tr.ok b{color:var(--ok)}.tr.mid b{color:var(--sub)}.tr.weak b{color:var(--no)}
+.crit{display:flex;align-items:center;gap:10px;font-size:13px}
+.crit span:first-child{width:118px;color:var(--ink2)}
+.crit .bar{max-width:none}
+.crit .bar>i.low{background:var(--warn)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px;border:2px dashed var(--line);border-radius:12px;background:var(--panel);text-align:center;cursor:pointer}
+.drop:hover{border-color:var(--acc)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.toc{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line2);border-radius:10px}
+.empty{padding:40px 20px;text-align:center;color:var(--sub)}
+.mkd{border-left:3px dashed var(--ed);padding-left:14px;background:color-mix(in srgb,var(--ed) 5%,transparent);border-radius:0 6px 6px 0}
+.mkm{border-left:3px solid var(--acc);padding-left:14px}
+.mklab{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:22px 0 8px;font-family:var(--f-ui);font-size:12px;color:var(--sub)}
+.mklab b{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5px;font-size:12px;font-weight:700}
+.mklab.d b{background:var(--edbg);color:var(--ed-ink)}.mklab.m b{background:var(--accbg);color:var(--acc-ink)}
+.need{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:5px;font-size:11px;font-weight:700;background:var(--warn);color:var(--panel)}
+.prev{font-size:12px;color:var(--sub)}
+.did{font-size:13px;color:var(--ink2);padding-left:10px;border-left:2px solid var(--line)}
+@media (max-width:860px){
+  .left{max-width:none;border-right:0;border-bottom:1px solid var(--line)}
+  .scroll{height:auto;max-height:none;min-height:0}
+  .right{overflow:visible}
+  .right .scroll{height:70vh}
+  .slide{position:fixed;inset:0;width:auto;z-index:50}
+}
+</style>
+
+<div id="app"><div class="empty">원고를 불러오는 중입니다…</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/preact/standalone.umd.js"></script>
+<script>
+(function(){
+const { html, render, useState, useEffect, useMemo, useRef, useCallback } = window.htmPreact;
+
+const ST_LABEL = { done:'완료', review:'저자 차례', work:'편집 중', wait:'대기' };
+const GUIDE = {
+  intake:'원고 파일과 책의 기본 정보를 확인하는 곳입니다. 새 버전의 원고도 여기서 올리시면 됩니다.',
+  hyg:'뜻을 바꾸지 않는 형식 수정은 자동으로 반영했습니다. 남은 형식 문제는 편집자가 정리합니다.',
+  lin:'책 안에서 서로 어긋나는 수치·표기입니다. 항목을 누르면 원문이 옆에서 열립니다.',
+  fact:'공식 통계·자료와 다른 곳입니다. 항목을 누르면 원문이 옆에서 열립니다.',
+  struct:'책 전체의 짜임새입니다. 목차 지도에서 장을 누르면 원문이 열리고 직접 고칠 수도 있습니다.',
+  lang:'맞춤법·번역투·군더더기·상투어를 다듬은 제안과 편집자 메모입니다. 카드나 원고의 표시된 부분을 누르면 같은 곳이 함께 선택됩니다.',
+  hum:'AI가 쓴 글에서 자주 보이는 문장 습관(과장된 대비, \'~것이다\' 종결, 문두 접속사 등)을 사람이 쓴 글처럼 고친 제안입니다.',
+  dia:'새로 만든 그림입니다. 마음에 들면 그대로 쓰고, 아니면 바꿀 점을 적어 다시 만들어 달라고 해 주세요.',
+  final:'지금까지 편집한 원고 전체입니다. 모든 단계가 끝나면 이 원고로 최종본을 만들어 드립니다.'
+};
+const GENRES = [['policy-nonfiction','정책 논픽션'],['memoir','회고록'],['essay','에세이'],['business','경제·경영'],['other','기타']];
+
+/* ---------- 저장소 ---------- */
+let DB = null;
+function useDecisions(rid){
+  const [map,setMap] = useState({});
+  const [round,setRound] = useState(null);
+  const [status,setStatus] = useState('loading');
+  useEffect(()=>{
+    let un1=null, un2=null, alive=true;
+    const waitClaude = ()=>new Promise(ok=>{ let n=0; const t=setInterval(()=>{ if(window.claude&&window.claude.use){ clearInterval(t); ok(window.claude); } else if(++n>50){ clearInterval(t); ok(null); } },100); });
+    waitClaude().then(c=>c?c.use('db'):null).then(db=>{
+      if(!alive) return;
+      if(!db){ setStatus('off'); return; }
+      DB = db; setStatus('on');
+      un1 = db.collection('decisions').where('round','==',rid).onSnapshot(snap=>{
+        const m={}; snap.docs.forEach(d=>{ const v=d.data(); if(v) m[v.item]=v; }); setMap(m);
+      }, ()=>setStatus('err'));
+      un2 = db.doc('rounds/'+rid).onSnapshot(s=>setRound(s.exists?s.data():null), ()=>{});
+    }).catch(()=>setStatus('off'));
+    return ()=>{ alive=false; un1&&un1(); un2&&un2(); };
+  },[rid]);
+  return [map,setMap,round,status];
+}
+function docId(rid,item){ return (rid+'__'+item).replace(/[^A-Za-z0-9_\-.~:@+]/g,'_'); }
+
+/* ---------- 작은 부품 ---------- */
+const Dot = ({st}) => html`<span class=${'dt '+st}>${st==='done'?html`<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`:st==='review'?'!':''}</span>`;
+const Choice = ({opts,val,onPick,disabled}) => html`<div class="row">${opts.map(o=>html`<button class=${'btn sm '+o.c+(val===o.v?' on':'')} disabled=${disabled} onClick=${e=>{e.stopPropagation(); onPick(val===o.v?null:o.v);}}>${o.t}</button>`)}</div>`;
+function Debounced({id,value,onSave,rows=3,placeholder,cls,style,label}){
+  const [v,setV] = useState(value||''); const t = useRef(null); const dirty = useRef(false);
+  useEffect(()=>{ if(!dirty.current) setV(value||''); },[value]);
+  const ch = e=>{ dirty.current=true; setV(e.target.value); clearTimeout(t.current); const x=e.target.value; t.current=setTimeout(()=>{ dirty.current=false; onSave(x); },700); };
+  return html`${label?html`<label class="lbl" for=${id}>${label}</label>`:null}<textarea id=${id} class=${cls||''} style=${style||''} rows=${rows} placeholder=${placeholder||''} value=${v} onInput=${ch} onClick=${e=>e.stopPropagation()} onBlur=${()=>{ if(dirty.current){ clearTimeout(t.current); dirty.current=false; onSave(v);} }}></textarea>`;
+}
+function scrollToEl(el, where){
+  if(!el) return; const c = el.closest('.scroll, .sbody');
+  if(c && c.scrollHeight > c.clientHeight + 4){ const r=el.getBoundingClientRect(), cr=c.getBoundingClientRect();
+    const top = c.scrollTop + r.top - cr.top - (where==='nearest' ? 12 : where==='top' ? 0 : (c.clientHeight - Math.min(r.height, c.clientHeight))/2);
+    if(where==='nearest' && r.top>=cr.top && r.bottom<=cr.bottom) return;
+    c.scrollTo({top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+  else el.scrollIntoView({block: where==='nearest'?'nearest':'center'});
+}
+const textOf = segs => segs.map(s=>typeof s==='string'?s:s.after).join('');
+
+/* ---------- 편집 표시 (옮겨 옴 · 편집 초안) ---------- */
+const mkc = b => b&&b.mk ? (b.mk.t==='draft'?' mkd':' mkm') : '';
+const sameMk = (a,b) => !!(a&&b&&a.mk&&b.mk&&a.mk.id===b.mk.id&&a.mk.t===b.mk.t);
+function MkLab({b, prev}){
+  if(!b||!b.mk||sameMk(b,prev)) return null;
+  return b.mk.t==='draft' ? html`<div class="mklab d"><b>편집 초안</b><span>저자 확인 전까지 확정하지 않습니다</span></div>`
+                          : html`<div class="mklab m"><b>옮겨 옴</b><span>${b.mk.from?b.mk.from+'에서 옮겼습니다':'편집자가 위치를 옮겼습니다'}</span></div>`;
+}
+let SECIDS = new Set();
+
+/* ---------- 원고 블록 렌더 ---------- */
+function Blocks({blocks, figs, mode, dec, sel, onSel, figSel, skip, only, notesBy, selNote, onNote}){
+  const mark = line => { const ns = notesBy && notesBy[line]; if(!ns) return null;
+    return ns.map(n=>html`<button class=${'nmark'+(selNote===n.id?' on':'')} onClick=${e=>{e.stopPropagation(); onNote&&onNote(n.id);}} title=${n.text}>메모</button>`); };
+  const pcls = (base,line) => base + (notesBy && notesBy[line] && notesBy[line].some(n=>n.id===selNote) ? ' psel' : '');
+  return blocks.map((b,bi)=>{
+    if(skip && b.k==='h' && skip.includes(b.text)) return null;
+    if(b.k==='x') return null;
+    const lab = b.mk ? html`<${MkLab} b=${b} prev=${blocks[bi-1]}/>` : null;
+    return html`${lab}${blk(b,bi)}`;
+  });
+  function blk(b,bi){
+    if(b.k==='h'){ const T = b.lv<=2?'h2':b.lv===3?'h3':'h4'; return html`<${T} key=${bi} id=${'p-'+b.line} class=${pcls(mkc(b).trim(),b.line)}>${mark(b.line)}${b.text}</${T}>`; }
+    if(b.k==='t') return html`<div class=${pcls('tw'+mkc(b),b.line)} key=${bi} id=${'p-'+b.line}>${mark(b.line)}<table class="tbl"><tbody>${b.rows.map(r=>html`<tr>${r.map(c=>html`<td>${c}</td>`)}</tr>`)}</tbody></table></div>`;
+    if(b.k==='fig'){ const f=figs[b.id]; if(!f) return null;
+      return html`<figure class=${'fig'+(figSel===b.id?' on':'')} id=${'fig-'+b.id} key=${bi}><div class="box"><img src=${f.src} alt=${f.num+' '+f.title} loading="lazy"/></div><figcaption>${f.num}. ${f.title}</figcaption></figure>`; }
+    return html`<p class=${pcls('mp'+mkc(b),b.line)} id=${'p-'+b.line} key=${bi}>${mark(b.line)}${b.segs.map((s,si)=>{
+      if(typeof s==='string') return s;
+      const d = dec[s.id]; const st = d?d.choice:null; const mine = d&&d.text;
+      const fin = st==='rej'?s.before:(st==='edit'&&mine?mine:s.after);
+      if(mode==='orig') return s.before;
+      if(mode==='final' || (only && s.st!==only)) return fin;
+      const cls = 'chg'+(sel===s.id?' sel':'');
+      const click = e=>{ e.stopPropagation(); onSel&&onSel(s.id); };
+      if(st==='acc') return html`<span id=${'c-'+s.id} class=${cls+' accd'} onClick=${click}>${s.after}</span>`;
+      if(st==='rej') return html`<span id=${'c-'+s.id} class=${cls+' rejd'} onClick=${click}>${s.before}</span>`;
+      if(st==='edit') return html`<span id=${'c-'+s.id} class=${cls} onClick=${click}><span class="del">${s.before}</span><span class="usr">${mine||s.after}</span></span>`;
+      return html`<span id=${'c-'+s.id} class=${cls} onClick=${click}><span class="del">${s.before}</span><span class="ins">${s.after}</span></span>`;
+    })}</p>`;
+  }
+}
+
+/* ---------- 앱 ---------- */
+function App({data}){
+  const rid = data.meta.round.id || 'r1';
+  const [dec,setDec,roundDoc,dbStatus] = useDecisions(rid);
+  const [stage,setStage] = useState(()=>{ const h=(location.hash||'').slice(1); return data.stages.some(s=>s.id===h)?h:(data.stages.find(s=>s.status==='review')||data.stages[0]).id; });
+  const [overlay,setOverlay] = useState(false);
+  const [toast,setToast] = useState('');
+  const figs = useMemo(()=>Object.fromEntries(data.figures.map(f=>[f.id,f])),[data]);
+  const secs = data.sections;
+  SECIDS = new Set(secs.map(s=>s.id));
+  const R2 = !!(data.past && data.past.label);
+
+  const save = useCallback((item, kind, choice, extra)=>{
+    const rec = Object.assign({round:rid, item, kind, choice:choice, at:new Date().toISOString()}, extra||{});
+    const empty = choice==null && !(extra&&extra.text) && !(extra&&extra.fields);
+    setDec(m=>{ const n=Object.assign({},m); if(empty) delete n[item]; else n[item]=rec; return n; });
+    if(!DB){ setToast('이 화면에서는 저장되지 않습니다. 공유받은 링크로 열어 주세요.'); return; }
+    const ref = DB.doc('decisions/'+docId(rid,item));
+    (empty ? ref.delete() : ref.set(rec)).catch(e=>setToast('저장하지 못했습니다. 잠시 후 다시 눌러 주세요. ('+(e&&e.code||'오류')+')'));
+  },[rid]);
+
+  /* 집계 */
+  /* 꼭 고르실 것(진행률)과 선택 사항을 나눈다. 문장 제안·메모·편집자 수정 확인은 선택 사항. */
+  const stOf = id => (data.stages.find(s=>s.id===id)||{}).status;
+  const items = useMemo(()=>{
+    const it = [];
+    const on = st => stOf(st)==='review';
+    data.checks.forEach(c=>{ if(on(c.stage) && (c.kind!=='confirm' || c.need)) it.push({id:c.id, stage:c.stage}); });
+    (data.confirms||[]).forEach(c=>{ if(on('struct') && c.need) it.push({id:c.id, stage:'struct'}); });
+    data.structure.proposals.forEach(p=>{ if(on('struct') && (!R2 || p.kind==='draft')) it.push({id:p.id, stage:'struct'}); });
+    data.questions.forEach(q=>{ if(on(q.stage)) it.push({id:q.id, stage:q.stage}); });
+    data.figures.forEach(f=>{ if(on('dia')) it.push({id:f.id, stage:'dia'}); });
+    if(on('intake')) it.push({id:'intake', stage:'intake'});
+    return it;
+  },[data]);
+  const nOpt = Object.values(dec).filter(d=>d&&(d.choice||d.text)).length;
+  const doneIds = it => it.filter(x=>dec[x.id]&&(dec[x.id].choice||dec[x.id].text));
+  const remain = st => items.filter(x=>x.stage===st && !(dec[x.id]&&(dec[x.id].choice||dec[x.id].text))).length;
+  const nDone = doneIds(items).length;
+
+  const submit = ()=>{
+    if(!DB){ setToast('이 화면에서는 보낼 수 없습니다.'); return; }
+    DB.doc('rounds/'+rid).set({round:rid, submitted:true, at:new Date().toISOString(), decided:nDone, total:items.length})
+      .then(()=>setToast('검토를 편집자에게 보냈습니다. 고르신 내용은 다음 회차에 반영됩니다.'))
+      .catch(()=>setToast('보내지 못했습니다. 잠시 후 다시 눌러 주세요.'));
+  };
+  useEffect(()=>{ if(!toast) return; const t=setTimeout(()=>setToast(''),5000); return ()=>clearTimeout(t); },[toast]);
+
+  /* 단계 표시줄 묶음 */
+  const cols = useMemo(()=>{ const out=[]; data.stages.forEach(s=>{ const last=out[out.length-1]; if(s.group && last && last[0].group===s.group) last.push(s); else out.push([s]); }); return out; },[data]);
+  const cur = data.stages.find(s=>s.id===stage) || data.stages[0];
+  const go = id=>{ setStage(id); setOverlay(false); try{ history.replaceState(null,'','#'+id); }catch(e){} };
+
+  const common = {data, dec, save, figs, secs, setToast};
+  return html`
+  <header class="top gut">
+    <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="var(--acc)"/><path d="M7 10c4 0 4 8 7 8s3-8 7-8" stroke="var(--panel)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+      <div><small>STORYWEAVE · 저자 검토 · ${data.meta.round.label||'1차'}</small><b>${data.meta.title}</b></div></div>
+    <div class="prog"><span>꼭 고르실 것 ${nDone} / ${items.length}</span><div class="bar"><i style=${'width:'+Math.round(nDone/Math.max(1,items.length)*100)+'%'}></i></div><span class="note" title="문장 제안·메모·편집자 수정 확인은 선택 사항입니다">${nDone===items.length&&items.length?'모두 고르셨습니다':'남은 '+(items.length-nDone)}${nOpt>nDone?' · 선택 사항 '+(nOpt-nDone):''}</span></div>
+    <button class="btn" onClick=${()=>go('final')}>전체 원고 보기</button>
+    <button class="btn pri" onClick=${submit} disabled=${dbStatus!=='on'}>${roundDoc&&roundDoc.submitted?'다시 보내기':'검토 보내기'}</button>
+  </header>
+  <nav class="stages gut" aria-label="편집 단계">
+    <div class="srow">
+      <ol class="slist">${cols.map((col,ci)=>html`<li>
+        <div class=${'grp'+(col.length>1?' par':'')} title=${col.length>1?'동시에 진행되는 단계':''}>${col.map(s=>{ const n=s.status==='review'?remain(s.id):0;
+          return html`<button class=${'sg '+s.status+(s.id===stage?' on':'')} aria-pressed=${s.id===stage} onClick=${()=>go(s.id)}><${Dot} st=${s.status}/>${s.name}${n?html`<span class="cnt">${n}</span>`:null}</button>`; })}</div>
+        ${ci<cols.length-1?html`<span class=${'ln'+(col.every(s=>s.status==='done')?' done':'')} aria-hidden="true"></span>`:null}</li>`)}</ol>
+      <button class="qbtn" onClick=${()=>setOverlay(!overlay)} aria-expanded=${overlay}><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M7.6 7.7a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="10" cy="14.4" r="1" fill="currentColor"/></svg>회차 기록</button>
+    </div>
+    ${overlay?html`<div class="ovl" role="dialog" aria-label="단계 설명과 회차 기록">
+      <div class="row"><span class=${'bdg '+cur.status}>${ST_LABEL[cur.status]}</span><b style="font-size:15px">${cur.name}</b><span class="grow"></span><button class="btn sm" onClick=${()=>setOverlay(false)}>닫기</button></div>
+      <span style="color:var(--sub);font-size:13px">${GUIDE[cur.id]||''}</span>
+      <div class="row" style="font-size:12px;color:var(--sub);gap:12px"><span class="lg"><${Dot} st="done"/>완료</span><span class="lg"><${Dot} st="review"/>저자 차례</span><span class="lg"><${Dot} st="work"/>편집 중</span><span class="lg"><${Dot} st="wait"/>대기</span><span class="lg"><span style="display:inline-block;width:22px;height:12px;border-radius:6px;background:var(--line2)"></span>함께 묶인 단계는 동시에 진행</span></div>
+      ${cur.rounds.length?cur.rounds.map(r=>html`<div class="rr"><b>${r.n}차</b><span style="font-weight:600">${r.scope}</span><span style="color:var(--sub)">${r.when}</span><span class=${'bdg '+r.status}>${ST_LABEL[r.status]}</span><span style="flex:1 1 200px;color:var(--ink2)">${r.summary}</span></div>`):html`<span class="note">아직 시작 전입니다.</span>`}
+      ${data.meta.past_rounds.length?html`<span class="note">지난 회차: ${data.meta.past_rounds.map(p=>p.label+(p.decisions?' (결정 '+p.decisions+'건)':'')).join(', ')}${R2?' — 1차에 고르신 내용은 모두 원고에 반영했고, 이번 회차에서 그 결과를 보여 드립니다.':''}</span>`:null}
+    </div>`:null}
+  </nav>
+  ${dbStatus==='off'?html`<div class="banner warn gut">이 화면에서는 선택이 저장되지 않습니다. 편집자가 보낸 링크로 열어 주세요.</div>`:null}
+  ${roundDoc&&roundDoc.submitted?html`<div class="banner ok gut">${new Date(roundDoc.at).toLocaleDateString('ko-KR')}에 검토를 보내셨습니다. 더 고르시고 다시 보내셔도 됩니다.</div>`:null}
+  ${toast?html`<div class="banner ok gut" role="status">${toast}</div>`:null}
+  <div class="main">
+    ${stage==='intake'?html`<${Intake} ...${common} cur=${cur}/>`:
+      stage==='hyg'?html`<${Hygiene} ...${common} cur=${cur}/>`:
+      (stage==='lin'||stage==='fact')?html`<${Checks} ...${common} cur=${cur} key=${stage}/>`:
+      stage==='struct'?html`<${Structure} ...${common} cur=${cur}/>`:
+      (stage==='lang'||stage==='hum')?html`<${Lang} ...${common} cur=${cur}/>`:
+      stage==='dia'?html`<${Figures} ...${common} cur=${cur}/>`:
+      html`<${Final} ...${common} cur=${cur} remain=${remain}/>`}
+  </div>`;
+}
+
+function LeftHead({cur, extra}){
+  const r = cur.rounds.find(x=>x.status==='review'||x.status==='work') || cur.rounds[cur.rounds.length-1];
+  return html`<div class="lhead"><h2>${cur.name}<span class=${'bdg '+cur.status}>${ST_LABEL[cur.status]}</span>${r?html`<span style="font-size:13px;font-weight:500;color:var(--sub)">${r.n}차 · ${r.scope}</span>`:null}</h2><p>${GUIDE[cur.id]||''}</p>${extra||null}</div>`;
+}
+
+/* 장 선택 + 읽기 원고 */
+function SecSelect({secs, val, onChange, counts, id}){
+  return html`<div class="sec-sel"><label class="sr" for=${id}>장 선택</label><select id=${id} class="inp" style="font-size:14px;padding:6px 10px" value=${val} onChange=${e=>onChange(e.target.value)}>${secs.map(s=>html`<option value=${s.id}>${s.title}${counts&&counts[s.id]?' · 남은 '+counts[s.id]:''}</option>`)}</select></div>`;
+}
+function Reader({secs, sid, dec, figs, title}){
+  const s = secs.find(x=>x.id===sid) || secs[0];
+  return html`<div class="ms"><span class="kick">${s.part||title||''}</span><h1>${s.title}</h1><${Blocks} blocks=${s.blocks} figs=${figs} mode="final" dec=${dec} skip=${[s.title,s.part]}/></div>`;
+}
+
+/* ---------- 원고 접수 ---------- */
+function Intake({data, dec, save, cur, setToast}){
+  const it = data.intake; const d = dec['intake']||{};
+  const v = k => (d.fields&&d.fields[k]!=null)?d.fields[k]:it[k];
+  const setF = (k,val)=>{ const f=Object.assign({},d.fields||{}); f[k]=val; save('intake','intake',d.choice||null,{fields:f}); };
+  const [up,setUp] = useState(null);
+  const onFile = async e=>{
+    const f = e.target.files&&e.target.files[0]; if(!f) return;
+    if(!DB){ setToast('이 화면에서는 파일을 올릴 수 없습니다.'); return; }
+    setUp({name:f.name, st:'읽는 중…'});
+    try{
+      let text='';
+      if(/\.(md|txt)$/i.test(f.name)) text = await f.text();
+      else if(/\.docx$/i.test(f.name)){
+        if(!window.mammoth) await new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js'; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
+        const r = await window.mammoth.extractRawText({arrayBuffer: await f.arrayBuffer()}); text = r.value;
+      } else { setUp({name:f.name, st:'이 형식은 아직 직접 올릴 수 없습니다. .docx · .md · .txt 로 저장해 올려 주시거나 편집자에게 보내 주세요.'}); return; }
+      const ts = new Date().toISOString().replace(/[:.]/g,'-'); const size=120000; const parts=Math.ceil(text.length/size)||1;
+      for(let i=0;i<parts;i++) await DB.doc('uploads/'+ts+'_'+i).set({name:f.name, at:new Date().toISOString(), part:i, parts, chars:text.length, text:text.slice(i*size,(i+1)*size)});
+      setUp({name:f.name, st:'올렸습니다 · '+text.length.toLocaleString()+'자 · 편집자가 이전 버전과 비교해 다음 회차에 반영합니다'});
+    }catch(err){ setUp({name:f.name, st:'올리지 못했습니다. 잠시 후 다시 시도해 주세요.'}); }
+  };
+  const maxc = Math.max(...it.toc.map(t=>t.chars));
+  return html`
+  <section class="left" aria-label="원고 접수"><${LeftHead} cur=${cur}/><div class="scroll"><div class="lbody">
+    <label class="drop"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5M5 16v3h14v-3" stroke="var(--acc)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b style="font-size:15px">새 버전 원고 올리기</b><span class="note">.docx · .md · .txt — 올리시면 편집자가 이전 버전과 비교해 다음 회차에 반영합니다</span>
+      <input id="up" class="sr" type="file" accept=".docx,.md,.txt" onChange=${onFile}/></label>
+    <div class="card"><div class="row"><b class="grow">${up?up.name:it.source}</b><span class=${'st '+(up?'edit':'acc')}>${up?'새 버전':'현재 원고'}</span></div><span class="note">${up?up.st:(it.registered+' 등록 · 지금 편집 중인 원고')}</span></div>
+    <div class="card">
+      <b style="font-size:15px">책 기본 정보</b>
+      <span style="font-size:13px;color:var(--warn-ink)">원고를 읽고 편집자가 추정한 내용입니다. 맞는지 확인해 주시면 모든 단계의 편집 기준이 됩니다.</span>
+      <label class="lbl" for="in-title">제목</label><input id="in-title" class="inp" value=${v('title')} onChange=${e=>setF('title',e.target.value)}/>
+      <label class="lbl" for="in-genre">장르</label><select id="in-genre" class="inp" value=${v('genre')} onChange=${e=>setF('genre',e.target.value)}>${GENRES.map(g=>html`<option value=${g[0]}>${g[1]}</option>`)}</select>
+      <label class="lbl" for="in-sub">세부 장르</label><input id="in-sub" class="inp" value=${v('subgenre')} onChange=${e=>setF('subgenre',e.target.value)}/>
+      <label class="lbl" for="in-aud">독자</label><input id="in-aud" class="inp" value=${v('audience')} onChange=${e=>setF('audience',e.target.value)}/>
+      <label class="lbl" for="in-goal">이 책으로 이루고 싶은 것</label><textarea id="in-goal" rows="3" value=${v('goal')} onChange=${e=>setF('goal',e.target.value)}></textarea>
+      <label class="lbl" for="in-keep">꼭 지켜야 할 표현 (편집에서 건드리지 않음)</label><input id="in-keep" class="inp" placeholder="예: 대한민국호, 생산적 복지" value=${v('protected')} onChange=${e=>setF('protected',e.target.value)}/>
+      <div class="row"><button class=${'btn ok'+(d.choice==='ok'?' on':'')} onClick=${()=>save('intake','intake',d.choice==='ok'?null:'ok',{fields:d.fields||{}})}>이 내용이 맞아요</button>${d.choice==='ok'?html`<span class="st acc">확인해 주셨습니다</span>`:null}</div>
+    </div>
+  </div></div></section>
+  <section class="right" aria-label="원고 개요"><div class="rhead"><h3>원고 개요 <span>· 장별 분량</span></h3></div><div class="scroll"><div class="ms" style="display:flex;flex-direction:column;gap:8px">
+    ${it.toc.map(t=>html`<div class="toc"><span style="flex:1 1 240px;min-width:0;font-family:var(--f-text);font-weight:600">${t.title}</span><span class="lenbar" style="max-width:180px"><i style=${'width:'+Math.round(t.chars/maxc*100)+'%'}></i></span><span class="note" style="width:70px;text-align:right;font-variant-numeric:tabular-nums">${t.chars.toLocaleString()}자</span></div>`)}
+  </div></div></section>`;
+}
+
+/* ---------- 형식 정리 ---------- */
+function Hygiene({data, dec, figs, secs, cur}){
+  const [sid,setSid] = useState(secs[0].id);
+  const h = data.hygiene; const fixed = h.groups.reduce((a,g)=>a+g.fixed,0);
+  return html`
+  <section class="left" aria-label="형식 정리"><${LeftHead} cur=${cur}/><div class="scroll"><div class="lbody">
+    <div class="card done"><b style="font-size:15px">형식 수정 ${fixed}곳을 자동으로 반영했습니다</b><span style="font-size:13px;color:var(--sub)">문장의 뜻을 바꾸지 않는 수정이라 따로 고르실 것은 없습니다.</span></div>
+    ${h.groups.map(g=>html`<div class="card"><div class="row"><b class="grow">${g.name}</b>${g.fixed?html`<span class="chip k">반영 ${g.fixed}</span>`:null}${g.open?html`<span class="chip h">편집자 확인 ${g.open}</span>`:null}</div><span class="why">${g.explain}</span></div>`)}
+    ${h.open.length?html`<b style="margin-top:6px">편집자가 마저 정리할 곳 ${h.open.length}</b>${h.open.map(o=>html`<div class="card"><span class="chip">${o.where||'원고'}</span><span style="font-size:13px">${o.reason}</span>${o.text?html`<span class="note">${o.text}</span>`:null}</div>`)}`:null}
+  </div></div></section>
+  <section class="right" aria-label="원고"><div class="rhead"><h3>형식 정리가 끝난 원고</h3><${SecSelect} id="hy-sec" secs=${secs} val=${sid} onChange=${setSid}/></div><div class="scroll"><${Reader} secs=${secs} sid=${sid} dec=${dec} figs=${figs}/></div></section>`;
+}
+
+/* ---------- 일관성·사실 확인 ---------- */
+function CtxBlocks({blocks, key0}){
+  let first = true;
+  return blocks.map((b,i)=>{
+    if(b.k==='h') return html`<h3 key=${i} style="font-family:var(--f-text);font-size:18px;margin:8px 0 12px">${b.text}</h3>`;
+    if(b.k==='p'){ const t=b.text||''; const k=t.indexOf(key0);
+      if(k<0) return html`<p class="mp" style="font-size:16px" key=${i}>${t}</p>`;
+      const id = first?'ctx-hit':undefined; first=false;
+      return html`<p class="mp" style="font-size:16px" key=${i}>${t.slice(0,k)}<span class="hl" id=${id}>${key0}</span>${t.slice(k+key0.length)}</p>`; }
+    if(b.k==='t') return html`<div class="tw" key=${i}><table class="tbl"><tbody>${b.rows.map((r,ri)=>{ const has=ri>0&&r.some(c=>c.indexOf(key0)>=0); const id=has&&first?'ctx-hit':undefined; if(has) first=false;
+      return html`<tr class=${has?'hitrow':''} id=${id}>${r.map(c=>html`<td class=${ri>0&&c.indexOf(key0)>=0?'hl':''}>${c}</td>`)}</tr>`; })}</tbody></table></div>`;
+    return null;
+  });
+}
+function QCard({q, dec, save}){
+  return html`<div class="card"><div class="row"><span class="chip k">${q.tag}</span><span class="need">질문</span><span class="grow"></span><span class=${'st '+(dec[q.id]&&dec[q.id].text?'acc':'todo')}>${dec[q.id]&&dec[q.id].text?'답변함':'답변 전'}</span></div>
+    <${Debounced} id=${'q-'+q.id} label=${q.q} value=${dec[q.id]&&dec[q.id].text} onSave=${t=>save(q.id,'q',null,{text:t})} placeholder="답변을 적어 주세요"/><span class="note">${q.ctx}</span></div>`;
+}
+const CONF_OPTS = [{v:'ok',t:'확인했어요',c:'ok'},{v:'re',t:'다시 봐 주세요',c:'ed'}];
+const CONF_LAB = {ok:['확인함','acc'],re:['다시 봐 달라고 함','edit']};
+function Checks({data, dec, save, cur}){
+  const list = data.checks.filter(c=>c.stage===cur.id);
+  const qs = data.questions.filter(q=>q.stage===cur.id);
+  const isConf = list.some(c=>c.kind==='confirm');
+  const [sel,setSel] = useState(list[0]&&list[0].id);
+  const [ctx,setCtx] = useState(null);
+  const c = list.find(x=>x.id===sel) || list[0];
+  const body = useRef(null);
+  useEffect(()=>{ if(!ctx) return; const t=setTimeout(()=>{ const el=document.getElementById('ctx-hit'); scrollToEl(el,'center'); },60); return ()=>clearTimeout(t); },[ctx&&ctx.id, ctx&&ctx.i]);
+  const opts = isConf ? CONF_OPTS : [{v:'ok',t:'이대로 고쳐 주세요',c:'ok'},{v:'keep',t:'원문 유지',c:'no'},{v:'ans',t:'직접 답하기',c:'ed'}];
+  const lab = isConf ? CONF_LAB : {ok:['고쳐 주세요','acc'],keep:['원문 유지','rej'],ans:['직접 답함','edit']};
+  const txtOpt = isConf ? 're' : 'ans';
+  if(!list.length && !qs.length) return html`<section class="left"><${LeftHead} cur=${cur}/><div class="empty">이번 회차에 확인할 항목이 없습니다.</div></section><section class="right"></section>`;
+  const cc = ctx && list.find(x=>x.id===ctx.id);
+  const pick = (id,choice,extra)=>save(id,isConf?'check2':'check',choice,extra);
+  if(!c) return html`<section class="left" aria-label=${cur.name}><${LeftHead} cur=${cur}/><div class="scroll"><div class="lbody">${qs.map(q=>html`<${QCard} q=${q} dec=${dec} save=${save}/>`)}</div></div></section><section class="right"></section>`;
+  return html`
+  <section class="left" aria-label=${cur.name}><${LeftHead} cur=${cur}/><div class="scroll"><div class="lbody">
+    ${qs.length?html`<b style="font-size:14px">새로 여쭙니다</b>${qs.map(q=>html`<${QCard} q=${q} dec=${dec} save=${save}/>`)}`:null}
+    ${isConf&&list.length?html`<b style="font-size:14px;margin-top:4px">1차 답변대로 고친 곳 ${list.length}</b><span class="note" style="margin-top:-6px">확인은 선택 사항입니다. 다시 봐야 할 곳만 알려 주셔도 됩니다.</span>`:null}
+    ${list.map(x=>{ const d=dec[x.id]; const st=d&&d.choice;
+      return html`<article class=${'card click'+(x.id===c.id?' sel':'')+(st?' done':'')} onClick=${()=>{ setSel(x.id); setCtx({id:x.id,i:0}); }}>
+        <div class="row"><span class="chip">${x.where}</span><span class="grow"></span><span class=${'st '+(st?lab[st][1]:'todo')}>${st?lab[st][0]:'검토 전'}</span></div>
+        <b style="font-size:15px;line-height:1.45">${x.title}</b>${x.need?html`<span class="need" style="align-self:flex-start">꼭 확인</span>`:null}
+        ${isConf?html`${x.found?html`<span class="bf" style="font-size:14px">${x.found}</span>`:null}<span style="font-size:14px;color:var(--ok)">${x.fix==='삭제'?'삭제했습니다':x.fix}</span>${x.n>1?html`<span class="note">같은 수정 ${x.n}곳</span>`:null}`
+          :html`<span style="font-size:14px;color:var(--ink2)">${x.found}</span><span style="font-size:14px;color:var(--ok)">제안: ${x.fix}</span>`}
+        <${Choice} opts=${opts} val=${st} onPick=${v=>pick(x.id,v,{text:(d&&d.text)||''})}/>
+        ${st===txtOpt?html`<${Debounced} id=${'ck-'+x.id} label=${isConf?'어디를 어떻게 다시 볼까요?':'어떻게 고치면 될까요? (근거 자료가 있으면 함께 적어 주세요)'} value=${d&&d.text} onSave=${t=>pick(x.id,txtOpt,{text:t})} rows="2"/>`:null}
+      </article>`; })}
+  </div></div></section>
+  <section class="right" aria-label="원고 속 위치"><div class="rhead"><h3>원고 속 확인할 곳 <span>· 위치를 누르면 앞뒤 원문이 열립니다</span></h3></div><div class="scroll"><div class="ms" style="display:flex;flex-direction:column;gap:14px">
+    <b style="font-size:18px;line-height:1.45">${c.title}</b>
+    ${c.locs.map((l,i)=>{ const t=(l.ctx.find(b=>b.k==='p'&&b.text&&b.text.indexOf(l.key)>=0)||{}).text; const k=t?t.indexOf(l.key):-1;
+      return html`<div class="loc" onClick=${()=>setCtx({id:c.id,i})}><div class="row"><b class="grow" style="font-size:12px;color:var(--acc)">${l.where}</b><button class="btn sm" onClick=${e=>{e.stopPropagation(); setCtx({id:c.id,i});}}>원문에서 앞뒤 보기</button></div>
+        <p class="mp" style="margin:0;font-size:16px">${k>=0?html`…${t.slice(Math.max(0,k-80),k)}<span class="hl">${l.key}</span>${t.slice(k+l.key.length,k+l.key.length+80)}…`:html`<span class="hl">${l.key}</span> <span class="note">(표 안)</span>`}</p></div>`; })}
+    ${!c.locs.length?html`<div class="loc" style="cursor:default"><span class="note">원고에서 지운 내용이라 위치를 표시할 수 없습니다.</span>${c.found?html`<p class="mp bf" style="margin:0;font-size:16px">${c.found}</p>`:null}</div>`:null}
+    <div style="border-radius:12px;background:var(--okbg);color:var(--ok);padding:12px 16px;font-size:14px">${isConf?'고친 내용: ':'제안: '}${c.fix}</div>
+  </div></div>
+  ${cc?html`<aside class="slide" aria-label="원문"><div class="shead"><div class="row"><b class="grow" style="font-size:16px;line-height:1.45">${cc.title}</b><button class="btn sm" onClick=${()=>setCtx(null)}>닫기</button></div>
+      ${cc.locs.length>1?html`<div class="segs" style="align-self:flex-start">${cc.locs.map((l,i)=>html`<button class=${'seg'+(i===ctx.i?' on':'')} onClick=${()=>setCtx({id:cc.id,i})}>${i+1}. ${l.where}</button>`)}</div>`:null}</div>
+    <div class="sbody" ref=${body}><${CtxBlocks} blocks=${cc.locs[Math.min(ctx.i,cc.locs.length-1)].ctx} key0=${cc.locs[Math.min(ctx.i,cc.locs.length-1)].key}/></div>
+    <div class="sfoot"><span style="font-size:13px;color:var(--ok)">${isConf?'고친 내용: ':'제안: '}${cc.fix}</span><${Choice} opts=${opts} val=${dec[cc.id]&&dec[cc.id].choice} onPick=${v=>{ pick(cc.id,v,{text:(dec[cc.id]&&dec[cc.id].text)||''}); if(v===txtOpt) setCtx(null); }}/></div></aside>`:null}
+  </section>`;
+}
+
+/* ---------- 구조 진단 ---------- */
+const PROP_OPTS = {
+  move:[{v:'yes',t:'이렇게 해 주세요',c:'ok'},{v:'hold',t:'논의 필요',c:'hold'},{v:'no',t:'그대로 둘게요',c:'no'}],
+  add:[{v:'mat',t:'자료를 드릴게요',c:'ed'},{v:'draft',t:'초안을 써 주세요',c:'ok'},{v:'no',t:'필요 없어요',c:'no'}],
+  draft:[{v:'ok',t:'이대로 좋아요',c:'ok'},{v:'fix',t:'고쳐 주세요',c:'ed'},{v:'no',t:'빼 주세요',c:'no'}],
+  moved:[{v:'ok',t:'확인했어요',c:'ok'},{v:'fix',t:'다시 봐 주세요',c:'ed'}],
+  none:[]
+};
+const PROP_NEXT2 = {
+  draft:{ok:'편집 초안을 확정합니다. 표현은 다음 단계에서 함께 다듬습니다.', fix:'고칠 점이나 더할 기억·자료를 아래에 적어 주세요. 원고의 문단을 눌러 직접 고치셔도 됩니다.', no:'초안을 빼고 원래 원고로 둡니다.'},
+  moved:{ok:'옮긴 자리를 확정합니다.', fix:'어디가 어색한지 아래에 적어 주세요.'}
+};
+const PROP_NEXT = {
+  yes:'편집자가 문장은 그대로 두고 위치·제목만 옮깁니다. 다음 회차에 바뀐 목차와 옮긴 문단을 표시해 보여 드립니다.',
+  hold:'통화나 메모로 함께 논의합니다.',
+  no:'이 제안은 반영하지 않습니다.',
+  mat:'기억나는 장면이나 자료를 아래에 적어 주세요. 편집자가 문장으로 다듬어 다음 회차에 보여 드립니다.',
+  draft:'편집자가 AI로 초안을 쓰고 검토한 뒤, 다음 회차에 "편집 초안" 표시를 붙여 보여 드립니다. 사실과 증언은 저자 확인 전까지 확정하지 않습니다.'
+};
+const secOf = t => (t==='ch6' && !SECIDS.has('ch6')) ? 'ch5' : t;   // 1차: 6장은 본문에서 5장 안에 있었음
+
+function Prop({p, dec, save, sel, onPick, compact}){
+  const d = dec[p.id]; const st = d&&d.choice; const r2 = !!p.prev;
+  const opts = PROP_OPTS[p.kind]||PROP_OPTS.move;
+  const next = r2 ? (PROP_NEXT2[p.kind]||{})[st] : PROP_NEXT[st];
+  const txt = r2 ? st==='fix' : st==='mat';
+  return html`<div class=${compact?'pctx':('card click'+(sel?' sel':'')+(st?' done':''))} onClick=${compact?null:onPick}>
+    <div class="row"><span class="pb">${p.action}</span><b style=${compact?'font-size:14px':'font-size:15px'} class="grow">${p.title}</b>
+      ${r2?(p.kind==='draft'?html`<span class="mklab d" style="margin:0"><b>편집 초안</b></span>`:html`<span class="st acc">반영함</span>`):null}</div>
+    ${r2?html`<span class="prev">1차 답변: ${p.prev}</span>
+      ${p.did&&p.did.length?p.did.map(x=>html`<span class="did">${x}</span>`):(p.kind==='moved'&&p.from?html`<span class="did">${p.from}에서 옮겼습니다.</span>`:null)}
+      ${p.kind==='draft'?html`<span style="font-size:14px;color:var(--ink2)">${p.ask||'편집자가 쓴 초안입니다.'}</span>`:null}
+      ${!compact&&p.targets.length?html`<span class="note">누르면 ${p.kind==='draft'?'초안':'옮긴 자리'}가 원고에서 열립니다.</span>`:null}`
+    :html`<span style="font-size:14px;color:var(--ink2)">${p.why}</span>${p.effect&&!compact?html`<span style="font-size:13px;color:var(--ok)">기대 효과: ${p.effect}</span>`:null}`}
+    ${opts.length?html`<${Choice} opts=${opts} val=${st} onPick=${v=>save(p.id,'prop',v,{text:(d&&d.text)||''})}/>`:null}
+    ${next?html`<span class="note">${next}</span>`:null}
+    ${txt?html`<${Debounced} id=${'pm-'+p.id+(compact?'-c':'')} value=${d&&d.text} rows="4" placeholder=${r2?'예: 기획단 회의는 1999년 가을부터…':'예: 1998년 2월 노사정위원회 회의에서…'} onSave=${t=>save(p.id,'prop',st,{text:t})}/>`:null}
+  </div>`;
+}
+
+function EditablePara({b, prev, dec, save, sec, rng, editing, setEditing, setSaved}){
+  const id = 'p-'+b.line; const d = dec[id]; const orig = textOf(b.segs); const cur = d&&d.text ? d.text : orig;
+  const [v,setV] = useState(cur); const t = useRef(null); const ta = useRef(null);
+  useEffect(()=>{ if(editing!==b.line) setV(cur); },[cur, editing]);
+  useEffect(()=>{ if(editing===b.line && ta.current){ ta.current.focus({preventScroll:true}); ta.current.style.height='auto'; ta.current.style.height=ta.current.scrollHeight+'px'; } },[editing]);
+  const commit = x=>{ setSaved('saving'); save(id,'para',null,{text:x===orig?'':x, line:b.line, orig, sec}); setTimeout(()=>setSaved('saved'),300); };
+  const onInput = e=>{ const x=e.target.value; setV(x); e.target.style.height='auto'; e.target.style.height=e.target.scrollHeight+'px'; setSaved('saving'); clearTimeout(t.current); t.current=setTimeout(()=>commit(x),800); };
+  const cls = 'mp edp' + (rng?' rng':'') + (d&&d.text?' usrp':'') + mkc(b);
+  if(editing===b.line) return html`<div class=${'edbox'+(rng?' rng':'')} id=${'sp-'+b.line}><label class="sr" for=${'ta-'+b.line}>문단 고치기</label>
+    <textarea id=${'ta-'+b.line} ref=${ta} class="edta" value=${v} onInput=${onInput} onBlur=${()=>{ clearTimeout(t.current); if(v!==cur) commit(v); setEditing(null); }}></textarea>
+    <div class="row"><span class="note grow">고치는 대로 자동 저장됩니다.</span><button class="btn sm" onMouseDown=${e=>e.preventDefault()} onClick=${()=>{ clearTimeout(t.current); if(v!==cur) commit(v); setEditing(null); }}>다 고쳤어요</button></div></div>`;
+  return html`<div id=${'sp-'+b.line} class="edwrap"><${MkLab} b=${b} prev=${prev}/><p class=${cls} tabindex="0" role="button" aria-label="이 문단 고치기" onClick=${()=>setEditing(b.line)} onKeyDown=${e=>{ if(e.key==='Enter'){ e.preventDefault(); setEditing(b.line);} }}>${cur}</p>
+    ${d&&d.text?html`<div class="row" style="margin:-10px 0 16px"><span class="st edit">저자가 고친 문단</span><button class="btn sm" onClick=${()=>{ setSaved('saving'); save(id,'para',null,{text:'',line:b.line,orig,sec}); setTimeout(()=>setSaved('saved'),300); }}>원래대로</button></div>`:null}</div>`;
+}
+
+function Structure({data, dec, save, figs, cur}){
+  const S = data.structure;
+  const [chSel,setCh] = useState(null);
+  const [slide,setSlide] = useState(null);      // {sec, prop}
+  const [pSel,setP] = useState(null);
+  const [editing,setEditing] = useState(null);
+  const [saved,setSaved] = useState('');
+  const prop = pSel && S.proposals.find(p=>p.id===pSel);
+  const targets = prop ? prop.targets : [];
+  const ch = chSel && S.chapters[chSel];
+  const qs = data.questions.filter(q=>q.stage==='struct');
+  const confs = data.confirms||[];
+  const R2 = !!(data.past&&data.past.label);
+  const secByLine = ln => { let id=null; data.sections.forEach(s=>{ if(s.start<=ln) id=s.id; }); return id; };
+  const edited = id => Object.values(dec).some(d=>d.kind==='para'&&d.sec===id&&d.text);
+  const openSec = (sec, pid, line)=>{ setEditing(null); setSlide({sec, prop:pid||null, line:line||null}); if(S.chapters[sec]) setCh(sec); };
+  const pickProp = p=>{ if(!p.targets.length) return; setP(p.id); openSec(secOf(p.targets[0]), p.id); };
+  const section = slide && data.sections.find(s=>s.id===slide.sec);
+  const sprop = slide && slide.prop && S.proposals.find(p=>p.id===slide.prop);
+  const inRange = useMemo(()=>{
+    if(section && slide.line) return line=>line===slide.line;
+    if(!section || !sprop) return ()=>false;
+    const ps = section.blocks.filter(b=>b.k==='p'||b.k==='h');
+    const hit = new Set(); sprop.ranges.forEach(([a,b])=>ps.forEach(x=>{ if(x.line>=a&&x.line<=b) hit.add(x.line); }));
+    if(!hit.size){ const near=sprop.line; let best=null; ps.forEach(x=>{ if(x.line>=section.start && (best===null||Math.abs(x.line-near)<Math.abs(best-near))) best=x.line; }); if(best!==null && Math.abs(best-near)<12) hit.add(best); }
+    return line=>hit.has(line);
+  },[section&&section.id, sprop&&sprop.id, slide&&slide.line]);
+  useEffect(()=>{ if(!slide) return; const t=setTimeout(()=>{ const el=document.querySelector('.slide .rng'); el? scrollToEl(el,'center') : (document.querySelector('.slide .sbody')||{}).scrollTo&&document.querySelector('.slide .sbody').scrollTo({top:0}); },80); return ()=>clearTimeout(t); },[slide&&slide.sec, slide&&slide.prop, slide&&slide.line]);
+  useEffect(()=>{ if(!prop||slide) return; const el=document.getElementById('map-'+prop.targets[0]); el&&scrollToEl(el,'center'); },[pSel]);
+  const tabs = sprop ? [...new Set(sprop.targets.map(secOf))] : [];
+  const secTitle = id => (S.chapters[id]&&S.chapters[id].label) || (data.sections.find(s=>s.id===id)||{}).title || id;
+  return html`
+  <section class="left" aria-label="구조 진단"><${LeftHead} cur=${cur}/><div class="scroll"><div class="lbody">
+    ${ch?html`<div class="card"><div class="row"><b class="grow" style="font-size:16px">${ch.label}</b><span class="note">5점 만점 · 평균 ${ch.avg}</span><button class="btn sm" onClick=${()=>{setCh(null);setSlide(null);setP(null);}}>책 전체 보기</button></div>
+        ${ch.scores.map((v,i)=>html`<div class="crit"><span>${S.criteria[i]}</span><div class="bar"><i class=${v<=2?'low':''} style=${'width:'+v*20+'%'}></i></div><b style="width:16px;text-align:right">${v}</b></div>`)}
+        <b style="font-size:13px;color:var(--ok)">잘된 점</b><span style="font-size:14px">${ch.good}</span><b style="font-size:13px;color:var(--no)">아쉬운 점</b><span style="font-size:14px">${ch.bad}</span></div>`:
+      html`<div class="card"><b style="font-size:16px">${R2?'1차 답변을 반영했습니다':'책 전체 진단'}</b><span style="font-size:14px;color:var(--ink2)">${R2?'6장을 독립된 장으로 나누고, 옮기기·합치기 제안을 반영했습니다. 초안을 부탁하신 4건은 "편집 초안"으로 넣어 두었습니다. 원고에서 파란 선은 옮겨 온 부분, 보라색 점선은 편집 초안입니다.':S.summary}</span><span class="note">${R2?'장 점수는 1차 진단 기준입니다. ':''}목차 지도에서 장을 누르면 그 장의 원문이 열리고, 문단을 눌러 바로 고칠 수 있습니다.</span></div>`}
+    ${R2?html`
+    <b style="font-size:14px;margin-top:4px">편집 초안 ${S.proposals.filter(p=>p.kind==='draft'&&dec[p.id]&&dec[p.id].choice).length} / ${S.proposals.filter(p=>p.kind==='draft').length} <span class="need" style="vertical-align:1px">꼭 확인</span></b>
+    ${S.proposals.filter(p=>p.kind==='draft').map(p=>html`<${Prop} p=${p} dec=${dec} save=${save} sel=${pSel===p.id} onPick=${()=>pickProp(p)}/>`)}
+    ${confs.length?html`<b style="font-size:14px;margin-top:4px">편집하며 판단한 것</b><span class="note" style="margin-top:-6px">"꼭 확인" 표시가 있는 것만 골라 주시면 됩니다.</span>
+      ${confs.map(c=>{ const d=dec[c.id]; const st=d&&d.choice; const l=c.locs[0];
+        return html`<div class=${'card'+(l?' click':'')+(st?' done':'')} onClick=${()=>{ if(l){ setP(null); openSec(secByLine(l.line), null, l.line); } }}>
+          <div class="row"><b class="grow" style="font-size:14px;line-height:1.45">${c.title}</b>${c.need?html`<span class="need">꼭 확인</span>`:null}</div>
+          ${c.found?html`<span class="bf" style="font-size:13px">${c.found}</span>`:null}${c.fix&&c.fix!=='삭제'?html`<span style="font-size:13px;color:var(--ok)">${c.fix}</span>`:null}
+          ${c.ask?html`<span style="font-size:13px;color:var(--ink2)">${c.ask}</span>`:null}
+          <${Choice} opts=${[{v:'ok',t:'그대로 좋아요',c:'ok'},{v:'undo',t:'되돌려 주세요',c:'no'},{v:'re',t:'의견 남기기',c:'ed'}]} val=${st} onPick=${v=>save(c.id,'check2',v,{text:(d&&d.text)||''})}/>
+          ${st==='re'?html`<${Debounced} id=${'cf-'+c.id} value=${d&&d.text} rows="2" placeholder="의견을 적어 주세요" onSave=${t=>save(c.id,'check2','re',{text:t})}/>`:null}</div>`; })}`:null}
+    <b style="font-size:14px;margin-top:4px">옮기기·나누기·합치기 (반영함)</b><span class="note" style="margin-top:-6px">누르면 옮긴 자리가 열립니다. 확인은 선택 사항입니다.</span>
+    ${S.proposals.filter(p=>p.kind!=='draft').map(p=>html`<${Prop} p=${p} dec=${dec} save=${save} sel=${pSel===p.id} onPick=${()=>pickProp(p)}/>`)}`
+    :html`<b style="font-size:14px;margin-top:4px">재구성 제안 ${S.proposals.filter(p=>dec[p.id]&&dec[p.id].choice).length} / ${S.proposals.length}</b>
+    <span class="note" style="margin-top:-6px">제안을 누르면 원고의 해당 부분이 옆에 열립니다. 위치를 옮기는 제안은 편집자가 원문 그대로 옮기고, 내용을 보태는 제안은 저자의 자료나 편집 초안으로 채웁니다.</span>
+    ${S.proposals.map(p=>html`<${Prop} p=${p} dec=${dec} save=${save} sel=${pSel===p.id} onPick=${()=>pickProp(p)}/>`)}`}
+    ${qs.length?html`<b style="font-size:14px;margin-top:4px">저자께 여쭙니다</b>${qs.map(q=>html`<${QCard} q=${q} dec=${dec} save=${save}/>`)}`:null}
+  </div></div></section>
+  <section class="right" aria-label="목차 지도"><div class="rhead"><h3>목차 지도 <span>· 장을 누르면 원문이 옆에서 열립니다</span></h3>
+      <div class="row" style="gap:12px"><span class="lg"><span class="sw" style="background:var(--acc)"></span>분량 (세로선 = 장 평균)</span><span class="lg"><span class="sc hi" style="height:18px;min-width:26px;font-size:11px">3.0</span>3점 이상</span><span class="lg"><span class="sc lo" style="height:18px;min-width:26px;font-size:11px">2.0</span>보강 필요</span></div></div>
+    <div class="scroll"><div class="ms" style="display:flex;flex-direction:column;max-width:780px">
+      ${S.map.map(m=>{ if(m.k==='part') return html`<div class="part">${m.label}</div>`;
+        const c=S.chapters[m.id]; const hit=targets.includes(m.id); const tr=S.transitions[m.id]; const lv=tr?(tr.score>=4?'ok':tr.score===3?'mid':'weak'):'';
+        const badges=S.proposals.filter(p=>p.targets.includes(m.id));
+        return html`<div style="display:flex;flex-direction:column" id=${'map-'+m.id}>
+          <button class=${'mrow'+(m.k==='ghost'?' ghost':'')+(m.k==='pe'?' pe':'')+(slide&&slide.sec===m.id?' sel':'')+(hit?' hit':'')+(targets.length&&!hit?' dim':'')} onClick=${()=>{ if(m.k==='ghost') openSec('ch5'); else if(S.paras[m.id]||data.sections.some(s=>s.id===m.id)){ setP(null); openSec(m.id); } }}>
+            <span class="mname">${m.label}</span>
+            ${c?html`<span style="display:flex;align-items:center;gap:10px;flex:1 1 240px;min-width:0"><span class="lenbar"><i style=${'width:'+Math.min(100,Math.round((c.len||1)/1.8*100))+'%'}></i><b></b></span><span class="note" style="width:44px">${c.len}배</span><span class=${'sc '+(c.avg>=2.75?'hi':'lo')}>${c.avg.toFixed(1)}</span></span>`:null}
+            ${badges.length||edited(m.id)?html`<span class="row" style="flex-basis:100%;gap:4px">${badges.map(p=>html`<span class="pb">${p.action}</span>`)}${edited(m.id)?html`<span class="chip" style="background:var(--edbg);color:var(--ed-ink);height:20px">저자 수정</span>`:null}</span>`:null}
+          </button>
+          ${tr?html`<div class=${'tr '+lv}><i></i><span style="padding-top:4px"><b>연결 ${lv==='ok'?'좋음':lv==='mid'?'보통':'약함'} ${tr.score}/5</b> <span style="color:var(--sub)">${tr.note}</span></span></div>`:null}</div>`; })}
+    </div></div>
+    ${slide&&section?html`<aside class="slide" aria-label="장 원문"><div class="shead">
+        <div class="row"><b class="grow" style="font-family:var(--f-text);font-size:18px">${secTitle(slide.sec)}</b>
+          <span class=${'st '+(saved==='saving'?'todo':'acc')}>${saved==='saving'?'저장 중…':saved==='saved'?'자동 저장됨':''}</span>
+          <button class="btn sm" onClick=${()=>{ setSlide(null); setEditing(null); }}>닫기</button></div>
+        ${tabs.length>1?html`<div class="segs" style="align-self:flex-start">${tabs.map(t=>html`<button class=${'seg'+(t===slide.sec?' on':'')} onClick=${()=>openSec(t, slide.prop)}>${secTitle(t)}</button>`)}</div>`:null}
+        ${sprop?html`<${Prop} p=${sprop} dec=${dec} save=${save} compact=${true}/>`:html`<span class="note">지금까지 편집이 반영된 원문입니다. 문단을 누르면 바로 고칠 수 있고, 고치는 대로 자동 저장됩니다.</span>`}
+      </div>
+      <div class="sbody"><div class="ms" style="padding:8px 4px 40px;max-width:none">
+        ${section.blocks.map((b,i)=>{
+          if(b.k==='p') return html`<${EditablePara} key=${b.line} b=${b} prev=${section.blocks[i-1]} dec=${dec} save=${save} sec=${slide.sec} rng=${inRange(b.line)} editing=${editing} setEditing=${setEditing} setSaved=${setSaved}/>`;
+          if(b.k==='h' && (b.text===section.title||b.text===section.part)) return null;
+          const pv = section.blocks[i-1];
+          const bb = html`<${Blocks} blocks=${pv?[Object.assign({},pv,{k:'x'}), b]:[b]} figs=${figs} mode="final" dec=${dec}/>`;
+          if(b.k==='h') return html`<div class=${inRange(b.line)?'rng':''} id=${'sp-'+b.line}>${bb}</div>`;
+          return bb; })}
+      </div></div></aside>`:null}
+  </section>`;
+}
+
+/* ---------- 문장 다듬기 · 자연스러운 문장 ---------- */
+function Lang(props){
+  if(props.cur.status==='done') return html`<${LangDone} ...${props}/>`;
+  return html`<${LangLive} ...${props}/>`;
+}
+function LangDone({data, dec, figs, secs, cur}){
+  const [sid,setSid] = useState((secs.find(s=>s.id==='ch1')||secs[0]).id); const p = data.past||{};
+  return html`
+  <section class="left" aria-label=${cur.name}><${LeftHead} cur=${cur}/><div class="scroll"><div class="lbody">
+    <div class="card done"><b style="font-size:15px">${p.label||'1차'}에서 마무리한 단계입니다</b>
+      <span style="font-size:14px;color:var(--ink2)">직접 확인하신 문장 ${p.acc||0}건을 포함해, 따로 고르지 않은 제안은 반영된 상태로 확정했습니다. 오른쪽은 지금의 원고입니다.</span>
+      <span class="note">고치고 싶은 문장이 보이면 구조 진단 단계에서 해당 장을 열어 문단을 바로 고치시면 됩니다.</span></div>
+  </div></div></section>
+  <section class="right" aria-label="원고"><div class="rhead"><h3>지금의 원고</h3><${SecSelect} id="ld-sec" secs=${secs} val=${sid} onChange=${setSid}/></div><div class="scroll"><${Reader} secs=${secs} sid=${sid} dec=${dec} figs=${figs}/></div></section>`;
+}
+function LangLive({data, dec, save, figs, secs, cur}){
+  const only = cur.id==='hum' ? 'humanizer' : 'language';
+  const isChg = x => typeof x!=='string' && x.st===only;
+  const stNotes = s => only==='language' ? s.notes : [];
+  const tsecs = secs.filter(s=>s.blocks.some(b=>b.k==='p'&&b.segs.some(isChg)) || stNotes(s).length);
+  const [selNote,setSelNote] = useState(null);
+  const [sid,setSid] = useState((tsecs[0]||secs[0]).id);
+  const [mode,setMode] = useState('diff');
+  const [filter,setFilter] = useState('all');
+  const [sel,setSel] = useState(null);
+  const [editing,setEditing] = useState(null);
+  const [draft,setDraft] = useState('');
+  const s = secs.find(x=>x.id===sid) || secs[0];
+  const changes = []; s.blocks.forEach(b=>{ if(b.k==='p') b.segs.forEach(x=>{ if(isChg(x)) changes.push(x); }); });
+  const notes = stNotes(s);
+  const notesBy = {}; notes.forEach(n=>{ if(n.pl) (notesBy[n.pl]=notesBy[n.pl]||[]).push(n); });
+  const counts = {}; tsecs.forEach(t=>{ let n=0; t.blocks.forEach(b=>{ if(b.k==='p') b.segs.forEach(x=>{ if(isChg(x)&&!(dec[x.id]&&dec[x.id].choice)) n++; }); }); stNotes(t).forEach(o=>{ if(!(dec[o.id]&&dec[o.id].choice)) n++; }); counts[t.id]=n; });
+  const pickNote = id=>{ setSelNote(id); setSel(null); const n=notes.find(x=>x.id===id); if(n&&n.pl){ scrollToEl(document.getElementById('p-'+n.pl),'center'); } const c=document.getElementById('card-'+id); c&&scrollToEl(c,'nearest'); };
+  const lab = {acc:['좋아요','acc'],rej:['원래대로','rej'],edit:['직접 고침','edit']};
+  const pickCard = id=>{ setSel(id); setSelNote(null); const el=document.getElementById('c-'+id); scrollToEl(el,'center'); };
+  const pickSeg = id=>{ setSel(id); const el=document.getElementById('card-'+id); scrollToEl(el,'nearest'); };
+  const shown = changes.filter(x=>{ const st=dec[x.id]&&dec[x.id].choice; return filter==='all'||(filter==='todo'?!st:!!st); });
+  const acceptAll = ()=>changes.forEach(x=>{ if(!(dec[x.id]&&dec[x.id].choice)) save(x.id,'change','acc'); });
+  return html`
+  <section class="left" aria-label="문장 제안"><${LeftHead} cur=${cur} extra=${html`<${SecSelect} id="lg-sec" secs=${tsecs} val=${sid} onChange=${v=>{setSid(v);setSel(null);}} counts=${counts}/>`}/>
+  <div class="scroll"><div class="lbody">
+    <div class="row" style="justify-content:space-between"><div class="segs">
+      <button class=${'seg'+(filter==='all'?' on':'')} onClick=${()=>setFilter('all')}>전체 ${changes.length}</button>
+      <button class=${'seg'+(filter==='todo'?' on':'')} onClick=${()=>setFilter('todo')}>남은 것</button>
+      <button class=${'seg'+(filter==='done'?' on':'')} onClick=${()=>setFilter('done')}>처리함</button></div>
+      ${changes.some(x=>!(dec[x.id]&&dec[x.id].choice))?html`<button class="btn ok sm" onClick=${acceptAll}>이 장 남은 제안 모두 좋아요</button>`:null}</div>
+    ${notes.length?html`<b style="font-size:13px;margin-top:2px">편집자 메모 ${notes.length} <span class="note" style="font-weight:400">· 누르면 원고의 해당 문단으로 이동합니다</span></b>${notes.map(n=>{ const d=dec[n.id]; const st=d&&d.choice;
+      return html`<div id=${'card-'+n.id} class=${'card click'+(selNote===n.id?' sel':'')+(st?' done':'')} onClick=${()=>pickNote(n.id)}><div class="row"><span class="chip">메모</span><span style="font-size:13px;font-weight:600" class="grow">${n.name}</span><span class=${'st '+(st==='ok'?'acc':st==='fix'?'edit':'todo')}>${st==='ok'?'확인함':st==='fix'?'의견 남김':'검토 전'}</span></div>
+        <span style="font-size:14px;color:var(--ink2)">${n.text}</span>
+        <${Choice} opts=${[{v:'ok',t:'확인했어요',c:'ok'},{v:'fix',t:'의견 남기기',c:'ed'}]} val=${st} onPick=${v=>save(n.id,'note',v,{text:(d&&d.text)||''})}/>
+        ${st==='fix'?html`<${Debounced} id=${'nt-'+n.id} value=${d&&d.text} rows="2" placeholder="이 메모에 대한 의견을 적어 주세요" onSave=${t=>save(n.id,'note','fix',{text:t})}/>`:null}</div>`; })}`:null}
+    ${changes.length?html`<b style="font-size:13px;margin-top:2px">문장 수정 제안</b>`:null}
+    ${shown.map(x=>{ const d=dec[x.id]; const st=d&&d.choice; const ed=editing===x.id;
+      return html`<article id=${'card-'+x.id} class=${'card click'+(sel===x.id?' sel':'')+(st?' done':'')} onClick=${()=>pickCard(x.id)}>
+        <div class="row"><span class=${'chip '+(x.school==='인간화'?'h':'k')}>${x.school||'문장'}</span><b style="font-size:14px">${x.name}</b><span class="grow"></span><span class=${'st '+(st?lab[st][1]:'todo')}>${st?lab[st][0]:'검토 전'}</span></div>
+        <span class="why">${x.why}</span>
+        <div class="ba"><span class="bf">${x.before}</span><span class="af">${x.after}</span></div>
+        ${ed?html`<label class="lbl" for=${'ed-'+x.id} style="color:var(--ed)">이 부분을 직접 고쳐 주세요</label><textarea id=${'ed-'+x.id} rows="3" value=${draft} onInput=${e=>setDraft(e.target.value)} onClick=${e=>e.stopPropagation()}></textarea>
+          <div class="row" style="justify-content:flex-end"><button class="btn sm" onClick=${e=>{e.stopPropagation();setEditing(null);}}>취소</button><button class="btn sm ed on" onClick=${e=>{e.stopPropagation(); save(x.id,'change','edit',{text:draft}); setEditing(null);}}>고친 문장 저장</button></div>`:null}
+        ${st==='edit'&&!ed?html`<div class="mine">저자 수정: ${d.text}</div>`:null}
+        ${!ed?html`<div class="row"><${Choice} opts=${[{v:'acc',t:'좋아요',c:'ok'},{v:'rej',t:'원래대로',c:'no'}]} val=${st==='edit'?null:st} onPick=${v=>save(x.id,'change',v)}/><button class=${'btn sm ed'+(st==='edit'?' on':'')} onClick=${e=>{e.stopPropagation(); setDraft((d&&d.text)||x.after); setEditing(x.id);}}>직접 고치기</button></div>`:null}
+      </article>`; })}
+    ${!changes.length&&!notes.length?html`<div class="empty">이 장에는 문장 제안이 없습니다.</div>`:null}
+  </div></div></section>
+  <section class="right" aria-label="원고"><div class="rhead"><div class="segs">
+      <button class=${'seg'+(mode==='diff'?' on':'')} onClick=${()=>setMode('diff')}>바뀐 부분 보기</button>
+      <button class=${'seg'+(mode==='final'?' on':'')} onClick=${()=>setMode('final')}>최종본만</button>
+      <button class=${'seg'+(mode==='orig'?' on':'')} onClick=${()=>setMode('orig')}>원래 원고</button></div>
+      <div class="row" style="gap:12px"><span class="lg"><span class="sw" style="background:var(--nobg);border:1px solid var(--no)"></span>지운 표현</span><span class="lg"><span class="sw" style="background:var(--okbg);border:1px solid var(--ok)"></span>새 표현</span><span class="lg"><span class="sw" style="border-bottom:2px solid var(--ok)"></span>좋아요</span><span class="lg"><span class="sw" style="background:var(--edbg);border:1px solid var(--ed)"></span>저자 수정</span></div></div>
+    <div class="scroll"><div class="ms"><span class="kick">${s.part||''}</span><h1>${s.title}</h1><${Blocks} blocks=${s.blocks} figs=${figs} mode=${mode} dec=${dec} sel=${sel} onSel=${pickSeg} skip=${[s.title,s.part]} only=${only} notesBy=${notesBy} selNote=${selNote} onNote=${pickNote}/></div></div>
+  </section>`;
+}
+
+/* ---------- 도해 ---------- */
+function Figures({data, dec, save, figs, secs, cur}){
+  const [sel,setSel] = useState(data.figures[0]&&data.figures[0].id);
+  useEffect(()=>{ const el=document.getElementById('fig-'+sel); scrollToEl(el,'center'); },[sel]);
+  const ctx = useMemo(()=>data.figures.map(f=>{ const s=secs.find(x=>x.id===f.sec); if(!s) return {f, prev:[], next:null, sec:null};
+    const i=s.blocks.findIndex(b=>b.k==='fig'&&b.id===f.id); const prev=[]; for(let j=i-1;j>=0&&prev.length<3;j--){ const b=s.blocks[j]; if(b.k==='fig') break; prev.unshift(b); if(b.k==='h') break; }
+    const next=s.blocks.slice(i+1).find(b=>b.k==='p'); return {f, prev, next, sec:s}; }),[data]);
+  const qs = data.questions.filter(q=>q.stage==='dia');
+  return html`
+  <section class="left" aria-label="그림"><${LeftHead} cur=${cur}/><div class="scroll"><div class="lbody">
+    ${data.figures.map(f=>{ const d=dec[f.id]; const st=d&&d.choice;
+      return html`<article class=${'card click'+(sel===f.id?' sel':'')+(st?' done':'')} onClick=${()=>setSel(f.id)}>
+        <div class="row"><span class="chip k">${f.num}</span><b style="font-size:14px" class="grow">${f.title}</b><span class=${'st '+(st==='ok'?'acc':st==='re'?'edit':'todo')}>${st==='ok'?'확정':st==='re'?'다시 만들기 요청':'검토 전'}</span></div>
+        <span class="note">${(secs.find(s=>s.id===f.sec)||{}).title||''}</span>
+        <${Choice} opts=${[{v:'ok',t:'이 그림으로 할게요',c:'ok'},{v:'re',t:'다시 만들어 주세요',c:'ed'}]} val=${st} onPick=${v=>{ setSel(f.id); save(f.id,'fig',v,{text:(d&&d.text)||''}); }}/>
+        ${st==='re'?html`<${Debounced} id=${'fn-'+f.id} label="어떻게 바꿔서 다시 만들까요?" value=${d&&d.text} rows="2" placeholder="예: 화살표 설명을 더 쉽게, 색을 줄여서" onSave=${t=>save(f.id,'fig','re',{text:t})}/><span class="note">편집자가 다시 만들어 다음 회차에 새 시안으로 보여 드립니다.</span>`:null}
+      </article>`; })}
+    ${qs.map(q=>html`<div class="card"><div class="row"><span class="chip k">${q.tag}</span><span class="grow"></span><span class=${'st '+(dec[q.id]&&dec[q.id].text?'acc':'todo')}>${dec[q.id]&&dec[q.id].text?'답변함':'답변 전'}</span></div><${Debounced} id=${'q-'+q.id} label=${q.q} value=${dec[q.id]&&dec[q.id].text} onSave=${t=>save(q.id,'q',null,{text:t})} placeholder="답변을 적어 주세요"/><span class="note">${q.ctx}</span></div>`)}
+  </div></div></section>
+  <section class="right" aria-label="원고 속 그림"><div class="rhead"><h3>원고 속 그림 <span>· 카드를 누르면 그 자리로 이동합니다</span></h3></div><div class="scroll"><div class="ms">
+    ${ctx.map(c=>html`<div style="margin-bottom:34px"><span class="kick">${c.sec?c.sec.title:''}</span>
+      <${Blocks} blocks=${c.prev} figs=${figs} mode="final" dec=${dec}/>
+      <${Blocks} blocks=${[{k:'fig',id:c.f.id}]} figs=${figs} mode="final" dec=${dec} figSel=${sel}/>
+      ${c.next?html`<${Blocks} blocks=${[c.next]} figs=${figs} mode="final" dec=${dec}/>`:null}
+      <div style="text-align:center;color:var(--mute);letter-spacing:.5em">⋯</div></div>`)}
+  </div></div></section>`;
+}
+
+/* ---------- 전체 원고 (최종본) ---------- */
+function Final({data, dec, figs, secs, cur, remain}){
+  const [on,setOn] = useState(null);
+  const jump = id=>{ setOn(id); scrollToEl(document.getElementById('full-'+id),'top'); };
+  const marks = s => { const d=new Set(), m=new Set(); s.blocks.forEach(b=>{ if(b.mk) (b.mk.t==='draft'?d:m).add(b.mk.id); }); return [d.size, m.size]; };
+  return html`
+  <section class="left" aria-label="전체 원고 목차"><${LeftHead} cur=${cur}/><div class="scroll"><div class="lbody">
+    <div class="card"><b style="font-size:15px">${data.meta.round.label||''} 편집본 전체</b><span style="font-size:14px;color:var(--ink2)">지금까지 편집한 원고를 처음부터 끝까지 이어서 보여 드립니다. 목차를 누르면 그 장으로 이동합니다.</span><span class="note">파란 선은 옮겨 온 부분, 보라색 점선은 편집 초안입니다. 문단을 직접 고치시려면 구조 진단에서 그 장을 열어 주세요.</span></div>
+    ${secs.map(s=>{ const [d,m]=marks(s); return html`<button class=${'mrow'+(on===s.id?' sel':'')} style="min-height:44px;padding:8px 12px" onClick=${()=>jump(s.id)}><span class="mname" style="font-size:14px">${s.title}</span>${d?html`<span class="pb">초안 ${d}</span>`:null}${m?html`<span class="chip k" style="height:20px">옮겨 옴 ${m}</span>`:null}</button>`; })}
+    <b style="font-size:13px;margin-top:8px">단계별 진행</b>
+    ${data.stages.filter(s=>s.id!=='final').map(s=>html`<div class="rr" style="background:var(--panel)"><${Dot} st=${s.status}/><b class="grow">${s.name}</b>${s.status==='review'&&remain(s.id)?html`<span class="cnt">남은 ${remain(s.id)}</span>`:null}<span class=${'bdg '+s.status}>${ST_LABEL[s.status]}</span></div>`)}
+  </div></div></section>
+  <section class="right" aria-label="전체 원고"><div class="rhead"><h3>전체 원고 <span>· ${data.meta.round.label||''} 편집본 · 처음부터 끝까지</span></h3>
+      <div class="row" style="gap:12px"><span class="lg"><span class="sw" style="border-left:3px solid var(--acc)"></span>옮겨 옴</span><span class="lg"><span class="sw" style="border-left:3px dashed var(--ed);background:var(--edbg)"></span>편집 초안</span></div></div>
+    <div class="scroll"><div class="ms">${secs.map(s=>html`<section id=${'full-'+s.id} style="margin-bottom:64px">${s.part?html`<span class="kick">${s.part}</span>`:null}<h1>${s.title}</h1><${Blocks} blocks=${s.blocks} figs=${figs} mode="final" dec=${dec} skip=${[s.title,s.part]}/></section>`)}</div></div></section>`;
+}
+
+/* ---------- 시작 ---------- */
+fetch('round.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data=>render(html`<${App} data=${data}/>`, document.getElementById('app')))
+  .catch(()=>{ document.getElementById('app').innerHTML='<div class="empty">원고 데이터를 불러오지 못했습니다. 새로고침해 주세요.</div>'; });
+})();
+</script>
