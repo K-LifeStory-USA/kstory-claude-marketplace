@@ -12,6 +12,7 @@ description: StoryWeave 원고 편집의 안내자. 원고 폴더의 회차 상�
 - `portal/state.json`: 회차, 단계 상태, 링크
 - `report/`: 어떤 단계 리포트가 있는지, `author-reply-<회차>.md`, `<회차>-edits.md`, `<회차>-struct.md`
 - 프로젝트 로그가 있으면 함께 본다.
+- `source/`는 접수 당시 원본 보관용이다. 저자가 새로 보낸 수정본으로 보지 않는다. 새 수정본은 `git status`의 `manuscript.md` 변경이나 포털 `uploads`로만 판단한다.
 
 ## 2. 지금 위치 → 다음 할 일
 
